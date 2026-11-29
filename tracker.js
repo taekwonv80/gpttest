@@ -445,6 +445,7 @@ async function loadServerTracker() {
     const configured = Array.isArray(config.keywords) ? config.keywords : [];
     placeName = String(config.place?.name || placeName).trim() || placeName;
     currentStoreProfile = storeProfile;
+    storeProfileLoaded = true;
     const seasonTimeline = annualSeasonTimeline(storeProfile);
     void renderSeasonGuide(seasonTimeline);
     void renderSeasonPlanner(seasonTimeline);
@@ -1182,6 +1183,7 @@ async function toggleSeasonStage(season, stage) {
 }
 
 let currentStoreProfile = {};
+let storeProfileLoaded = false;
 
 async function renderSeasonGuide(seasonTimeline) {
   const seasons = Array.isArray(seasonTimeline?.seasons) ? seasonTimeline.seasons : [];
@@ -1314,6 +1316,7 @@ function seasonPlannerFocus(seasonTimeline) {
 }
 
 async function renderSeasonPlanner(seasonTimeline) {
+  if (!storeProfileLoaded) return;
   const renderRequest = ++seasonPlannerRenderRequest;
   const page = document.querySelector('#season');
   if (!page) return;

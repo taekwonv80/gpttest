@@ -1343,7 +1343,7 @@ async function renderSeasonPlanner(seasonTimeline) {
     item.append(button); return item;
   }));
   const other = document.querySelector('#season-other-list');
-  other.replaceChildren(...seasons.filter((season) => season.start_date !== focus?.start_date).map((season) => {
+  other.replaceChildren(...seasons.map((season) => {
     const button = document.createElement('button'); button.type = 'button';
     const title = document.createElement('b'); title.textContent = season.name;
     const copy = document.createElement('span'); copy.textContent = `${Number(season.start_month)}월 ${Number(season.start_day)}일 시작`;

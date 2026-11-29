@@ -1436,7 +1436,7 @@ async function renderSeasonPlanner(seasonTimeline) {
     const number = document.createElement('b');
     number.textContent = String(day);
     cell.append(number);
-    events.slice(0, 2).forEach(({ stage }) => {
+    events.slice(0, 2).forEach((stage) => {
       const label = document.createElement('span');
       label.textContent = `${seasonStageCompleted(focus, stage) ? '✓ ' : ''}${stage.name}`;
       cell.append(label);

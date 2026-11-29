@@ -1361,10 +1361,11 @@ async function buildSeasonPlannerStages(seasonTimeline, season) {
 
 function seasonPlannerFocus(seasonTimeline) {
   const todayDay = ymdToUtcDay(koreaToday());
+  const currentYear = String(koreaYmdParts().year);
   const seasons = Array.isArray(seasonTimeline?.seasons) ? seasonTimeline.seasons : [];
   const dated = seasons.map((season) => ({ season, startDay: ymdToUtcDay(season.start_date), endDay: ymdToUtcDay(season.end_date) }))
     .filter((item) => item.startDay !== null);
-  const configured = dated.find((item) => item.season.key === seasonPlannerFocusKey);
+  const configured = dated.find((item) => item.season.key === seasonPlannerFocusKey && String(item.season.start_date).startsWith(`${currentYear}-`));
   if (configured) return configured.season;
   const active = dated.find((item) => item.startDay <= todayDay && (item.endDay === null || item.endDay >= todayDay));
   const next = dated.filter((item) => item.startDay >= todayDay).sort((left, right) => left.startDay - right.startDay)[0];

@@ -30,7 +30,8 @@ let placeName = '은경이네';
 let activeMission = null;
 let seasonStageModulePromise = null;
 let seasonPlannerMonth = '';
-let seasonPlannerFocusKey = localStorage.getItem(SEASON_SELECTION_STORAGE) || '';
+const savedSeasonSelection = localStorage.getItem(SEASON_SELECTION_STORAGE) || '';
+let seasonPlannerFocusKey = savedSeasonSelection.split(':')[0];
 let seasonPlannerRenderRequest = 0;
 let seasonPlannerSelectedDate = '';
 let trackedKeywords = (storedKeywords || DEFAULT_KEYWORDS).map((keyword) => (
@@ -1305,7 +1306,7 @@ function seasonPlannerFocus(seasonTimeline) {
   const seasons = Array.isArray(seasonTimeline?.seasons) ? seasonTimeline.seasons : [];
   const dated = seasons.map((season) => ({ season, startDay: ymdToUtcDay(season.start_date), endDay: ymdToUtcDay(season.end_date) }))
     .filter((item) => item.startDay !== null);
-  const configured = dated.find((item) => `${item.season.key}:${item.season.start_date}` === seasonPlannerFocusKey);
+  const configured = dated.find((item) => item.season.key === seasonPlannerFocusKey);
   if (configured) return configured.season;
   const active = dated.find((item) => item.startDay <= todayDay && (item.endDay === null || item.endDay >= todayDay));
   const next = dated.filter((item) => item.startDay >= todayDay).sort((left, right) => left.startDay - right.startDay)[0];
@@ -1335,7 +1336,7 @@ async function renderSeasonPlanner(seasonTimeline) {
     .filter(({ stage }) => stage.plannerDate && seasonPlannerDateKey(stage.plannerDate).startsWith(seasonPlannerMonth));
   const focus = seasonPlannerFocus(seasonTimeline);
   if (focus) {
-    const focusedKey = `${focus.key}:${focus.start_date}`;
+    const focusedKey = focus.key;
     if (seasonPlannerFocusKey !== focusedKey) {
       seasonPlannerFocusKey = focusedKey;
       localStorage.setItem(SEASON_SELECTION_STORAGE, focusedKey);
@@ -1398,11 +1399,11 @@ async function renderSeasonPlanner(seasonTimeline) {
   const other = document.querySelector('#season-other-list');
   other.replaceChildren(...seasons.map((season) => {
     const button = document.createElement('button'); button.type = 'button';
-    if (`${season.key}:${season.start_date}` === seasonPlannerFocusKey || (!seasonPlannerFocusKey && season === focus)) button.classList.add('selected');
+    if (season.key === seasonPlannerFocusKey || (!seasonPlannerFocusKey && season === focus)) button.classList.add('selected');
     const title = document.createElement('b'); title.textContent = season.name;
     const copy = document.createElement('span'); copy.textContent = `${Number(season.start_month)}월 ${Number(season.start_day)}일 시작`;
     button.append(title, copy); button.addEventListener('click', () => {
-      seasonPlannerFocusKey = `${season.key}:${season.start_date}`;
+      seasonPlannerFocusKey = season.key;
       localStorage.setItem(SEASON_SELECTION_STORAGE, seasonPlannerFocusKey);
       void renderSeasonPlanner(seasonTimeline);
     });

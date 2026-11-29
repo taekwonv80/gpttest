@@ -7,6 +7,7 @@ const DESCRIPTION_DRAFT_STORAGE = 'taekine-description-draft';
 const SEASON_PROGRESS_STORAGE = 'taekine-season-progress';
 const CUSTOM_SEASON_STORAGE = 'taekine-custom-seasons';
 const SEASON_OVERRIDE_STORAGE = 'taekine-season-overrides';
+const SEASON_SELECTION_STORAGE = 'taekine-season-selection';
 const SEASON_STAGE_MODULE_URL = 'https://ai.euncoach.com/components/season-dashboard-stages.generated.js';
 const PENDING_VOLUME = '실제 검색 횟수(측정대기)';
 const PENDING_RANK = '-';
@@ -29,7 +30,8 @@ let placeName = '은경이네';
 let activeMission = null;
 let seasonStageModulePromise = null;
 let seasonPlannerMonth = '';
-let seasonPlannerFocusKey = '';
+let seasonPlannerFocusKey = localStorage.getItem(SEASON_SELECTION_STORAGE) || '';
+let seasonPlannerRenderRequest = 0;
 let seasonPlannerSelectedDate = '';
 let trackedKeywords = (storedKeywords || DEFAULT_KEYWORDS).map((keyword) => (
   keyword.value === '장현동맛집' && keyword.volume === '1,350' && !Number.isInteger(keyword.monthlySearches)
@@ -1311,6 +1313,7 @@ function seasonPlannerFocus(seasonTimeline) {
 }
 
 async function renderSeasonPlanner(seasonTimeline) {
+  const renderRequest = ++seasonPlannerRenderRequest;
   const page = document.querySelector('#season');
   if (!page) return;
   const year = Number(koreaYmdParts().year);
@@ -1327,9 +1330,17 @@ async function renderSeasonPlanner(seasonTimeline) {
   const seasons = (Array.isArray(seasonTimeline?.seasons) ? seasonTimeline.seasons : [])
     .filter((season) => String(season.start_date).startsWith(`${year}-`));
   const stageSets = await Promise.all(seasons.map(async (season) => ({ season, stages: await buildSeasonPlannerStages(seasonTimeline, season) })));
+  if (renderRequest !== seasonPlannerRenderRequest) return;
   const monthStages = stageSets.flatMap(({ season, stages }) => stages.map((stage) => ({ season, stage })))
     .filter(({ stage }) => stage.plannerDate && seasonPlannerDateKey(stage.plannerDate).startsWith(seasonPlannerMonth));
   const focus = seasonPlannerFocus(seasonTimeline);
+  if (focus) {
+    const focusedKey = `${focus.key}:${focus.start_date}`;
+    if (seasonPlannerFocusKey !== focusedKey) {
+      seasonPlannerFocusKey = focusedKey;
+      localStorage.setItem(SEASON_SELECTION_STORAGE, focusedKey);
+    }
+  }
   const focusStages = stageSets.find(({ season }) => season === focus)?.stages || [];
   const completed = focusStages.filter((stage) => seasonStageCompleted(focus, stage)).length;
   const todayKey = koreaToday();
@@ -1390,7 +1401,11 @@ async function renderSeasonPlanner(seasonTimeline) {
     if (`${season.key}:${season.start_date}` === seasonPlannerFocusKey || (!seasonPlannerFocusKey && season === focus)) button.classList.add('selected');
     const title = document.createElement('b'); title.textContent = season.name;
     const copy = document.createElement('span'); copy.textContent = `${Number(season.start_month)}월 ${Number(season.start_day)}일 시작`;
-    button.append(title, copy); button.addEventListener('click', () => { seasonPlannerFocusKey = `${season.key}:${season.start_date}`; void renderSeasonPlanner(seasonTimeline); });
+    button.append(title, copy); button.addEventListener('click', () => {
+      seasonPlannerFocusKey = `${season.key}:${season.start_date}`;
+      localStorage.setItem(SEASON_SELECTION_STORAGE, seasonPlannerFocusKey);
+      void renderSeasonPlanner(seasonTimeline);
+    });
     return button;
   }));
   document.querySelector('#season-setting-industry').textContent = seasonTimeline.industry_label || '-';

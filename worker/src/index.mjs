@@ -204,7 +204,11 @@ export default {
 
         const activity = normalizeActivity(await request.json());
         if (!activity) return json({ error: "기록 내용을 확인해 주세요." }, env, 400, request);
-        const nextLogs = [{ id: crypto.randomUUID(), recorded_at: new Date().toISOString(), ...activity }, ...logs].slice(0, 200);
+        const now = new Date();
+        const cutoff = new Date(now);
+        cutoff.setFullYear(cutoff.getFullYear() - 1);
+        const nextLogs = [{ id: crypto.randomUUID(), recorded_at: now.toISOString(), ...activity }, ...logs]
+          .filter((item) => Date.parse(item.recorded_at || item.recordedAt) >= cutoff.getTime());
         await writeRepositoryJson(env, "data/activity_logs.json", { schema_version: 1, logs: nextLogs }, sha, "data: add activity log");
         return json({ logs: nextLogs }, env, 200, request);
       }

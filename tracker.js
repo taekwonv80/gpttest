@@ -1043,8 +1043,14 @@ function addLog(value = '', kind = 'note') {
   const text = typeof value === 'string' ? value || logInput.value.trim() || selectedQuickLog : logInput.value.trim() || selectedQuickLog;
   if (!text) { logInput.focus(); return false; }
   const logs = activityLogs();
-  logs.unshift({ text, recordedAt: new Date().toISOString() });
-  localStorage.setItem(ACTIVITY_LOG_STORAGE, JSON.stringify(logs.slice(0, 100)));
+  const now = new Date();
+  const cutoff = new Date(now);
+  cutoff.setFullYear(cutoff.getFullYear() - 1);
+  logs.unshift({ text, recordedAt: now.toISOString() });
+  localStorage.setItem(ACTIVITY_LOG_STORAGE, JSON.stringify(logs.filter((item) => {
+    const recordedAt = Date.parse(item.recordedAt);
+    return Number.isFinite(recordedAt) && recordedAt >= cutoff.getTime();
+  })));
   renderActivityLogs();
   void syncActivity(kind, text).catch((error) => {
     console.warn(error.message);

@@ -192,7 +192,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders(env, request) });
-    if (!["/keywords", "/activity", "/ai/generate"].includes(url.pathname)) return json({ error: "Not found" }, env, 404, request);
+    if (!["/keywords", "/activity", "/season-progress", "/ai/generate"].includes(url.pathname)) return json({ error: "Not found" }, env, 404, request);
 
     try {
       if (url.pathname === "/activity") {
@@ -209,8 +209,29 @@ export default {
         cutoff.setFullYear(cutoff.getFullYear() - 1);
         const nextLogs = [{ id: crypto.randomUUID(), recorded_at: now.toISOString(), ...activity }, ...logs]
           .filter((item) => Date.parse(item.recorded_at || item.recordedAt) >= cutoff.getTime());
-        await writeRepositoryJson(env, "data/activity_logs.json", { schema_version: 1, logs: nextLogs }, sha, "data: add activity log");
+        await writeRepositoryJson(env, "data/activity_logs.json", { ...config, schema_version: 1, logs: nextLogs }, sha, "data: add activity log");
         return json({ logs: nextLogs }, env, 200, request);
+      }
+
+      if (url.pathname === "/season-progress") {
+        const { config, sha } = await readRepositoryJson(env, "data/activity_logs.json");
+        const progress = config.season_progress && typeof config.season_progress === "object" ? config.season_progress : {};
+        if (request.method === "GET") return json({ progress }, env, 200, request);
+        if (request.method !== "POST") return json({ error: "Method not allowed" }, env, 405, request);
+        if (request.headers.get("x-tracker-key") !== env.ADMIN_KEY) return json({ error: "동기화키가 맞지 않습니다." }, env, 401, request);
+
+        const body = await request.json();
+        const seasonKey = String(body.seasonKey || "");
+        const stageKey = String(body.stageKey || "");
+        const stageDate = String(body.stageDate || "");
+        if (!seasonKey || seasonKey.length > 120 || !stageKey || stageKey.length > 120 || !/^\d{4}-\d{2}-\d{2}$/.test(stageDate) || typeof body.completed !== "boolean") {
+          return json({ error: "시즌 준비 체크 내용을 확인해 주세요." }, env, 400, request);
+        }
+        progress[seasonKey] = progress[seasonKey] && typeof progress[seasonKey] === "object" ? progress[seasonKey] : {};
+        progress[seasonKey][stageKey] = { date: stageDate, completed: body.completed, updated_at: new Date().toISOString() };
+        config.season_progress = progress;
+        await writeRepositoryJson(env, "data/activity_logs.json", config, sha, "data: update season preparation progress");
+        return json({ progress }, env, 200, request);
       }
 
       if (url.pathname === "/ai/generate") {

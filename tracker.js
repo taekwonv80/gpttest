@@ -124,6 +124,27 @@ async function loadSyncedActivities() {
   }
 }
 
+async function loadSyncedSeasonProgress() {
+  if (!keywordSyncEndpoint) return;
+  try {
+    const response = await fetch(`${keywordSyncEndpoint}/season-progress`, { cache: 'no-store' });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok || !payload.progress || typeof payload.progress !== 'object') return;
+    const local = seasonProgressState();
+    const progress = { ...local, ...payload.progress };
+    Object.entries(local).forEach(([key, value]) => {
+      if (!Array.isArray(value)) return;
+      const remote = payload.progress[key];
+      progress[key] = { ...(remote && !Array.isArray(remote) ? remote : {}), _legacy: value };
+    });
+    localStorage.setItem(SEASON_PROGRESS_STORAGE, JSON.stringify(progress));
+    void renderSeasonPlanner(annualSeasonTimeline(currentStoreProfile));
+    void renderSeasonGuide(annualSeasonTimeline(currentStoreProfile));
+  } catch {
+    // Keep the locally cached checklist available when sync is offline.
+  }
+}
+
 function isNewKeyword(value) {
   const added = Date.parse(keywordAddedAt[value]);
   return Number.isFinite(added) && Date.now() - added >= 0 && Date.now() - added < 7 * 24 * 60 * 60 * 1000;
@@ -408,6 +429,7 @@ async function loadServerTracker() {
     const sync = syncResponse.ok ? await syncResponse.json() : {};
     keywordSyncEndpoint = typeof sync.endpoint === 'string' ? sync.endpoint.replace(/\/$/, '') : '';
     void loadSyncedActivities();
+    void loadSyncedSeasonProgress();
     if (keywordSyncEndpoint) {
       try {
         const response = await fetch(`${keywordSyncEndpoint}/keywords`, { cache: 'no-store' });
@@ -1123,15 +1145,37 @@ function seasonProgressKey(season) {
   return `${season?.key || season?.name || 'season'}:${season?.start_date || ''}`;
 }
 
-function toggleSeasonStage(season, stage) {
+function seasonStageCompleted(season, stage) {
+  const saved = seasonProgressState()[seasonProgressKey(season)];
+  if (Array.isArray(saved)) return saved.includes(stage.key);
+  return saved?._legacy?.includes(stage.key) || saved?.[stage.key]?.completed === true;
+}
+
+async function toggleSeasonStage(season, stage) {
+  const stageDate = stage.plannerDate || seasonPlannerStageDate(season, stage);
+  const stageDateKey = seasonPlannerDateKey(stageDate);
   const all = seasonProgressState();
   const key = seasonProgressKey(season);
-  const checked = new Set(Array.isArray(all[key]) ? all[key] : []);
-  if (checked.has(stage.key)) checked.delete(stage.key); else checked.add(stage.key);
-  all[key] = [...checked];
+  all[key] = all[key] && typeof all[key] === 'object' && !Array.isArray(all[key]) ? all[key] : {};
+  const completed = !seasonStageCompleted(season, stage);
+  all[key]._legacy = (Array.isArray(all[key]._legacy) ? all[key]._legacy : []).filter((stageKey) => stageKey !== stage.key);
+  all[key][stage.key] = { date: stageDateKey, completed, updated_at: new Date().toISOString() };
   localStorage.setItem(SEASON_PROGRESS_STORAGE, JSON.stringify(all));
   void renderSeasonGuide(annualSeasonTimeline(currentStoreProfile));
   void renderSeasonPlanner(annualSeasonTimeline(currentStoreProfile));
+  if (!keywordSyncEndpoint) return;
+  try {
+    const response = await fetch(`${keywordSyncEndpoint}/season-progress`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-tracker-key': trackerAdminKey() },
+      body: JSON.stringify({ seasonKey: key, stageKey: stage.key, stageDate: stageDateKey, completed }),
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok || !payload.progress) throw new Error(payload.error || '준비 체크를 서버에 저장하지 못했습니다.');
+    localStorage.setItem(SEASON_PROGRESS_STORAGE, JSON.stringify(payload.progress));
+  } catch (error) {
+    document.querySelector('#season-focus-copy').textContent = `${error.message} 이 브라우저에는 임시 저장했습니다.`;
+  }
 }
 
 let currentStoreProfile = {};
@@ -1184,19 +1228,17 @@ async function renderSeasonGuide(seasonTimeline) {
       industryLabel: seasonTimeline.industry_label,
     });
     const stages = guideTimeline?.stages || [];
-    const progressKey = seasonProgressKey(highlighted.season);
-    const completed = new Set(seasonProgressState()[progressKey] || []);
     const progress = document.querySelector('#season-progress');
     const count = document.querySelector('#season-count');
     const progressBar = document.querySelector('.season-progress-track');
-    const completeCount = stages.filter((stage) => completed.has(stage.key)).length;
+    const completeCount = stages.filter((stage) => seasonStageCompleted(highlighted.season, stage)).length;
     if (progress) progress.style.width = `${stages.length ? Math.round((completeCount / stages.length) * 100) : 0}%`;
     if (count) count.textContent = `완료 ${completeCount} / ${stages.length}`;
     if (progressBar) progressBar.setAttribute('aria-valuenow', String(completeCount));
     stageList.replaceChildren(...stages.map((stage) => {
       const item = document.createElement('li');
       const button = document.createElement('button');
-      const done = completed.has(stage.key);
+      const done = seasonStageCompleted(highlighted.season, stage);
       const isCurrent = preparationWindow && stage.isCurrent;
       button.type = 'button';
       button.className = `season-stage-item${done ? ' done' : ''}${isCurrent ? ' current' : ''}`;
@@ -1287,12 +1329,14 @@ async function renderSeasonPlanner(seasonTimeline) {
   const stageSets = await Promise.all(seasons.map(async (season) => ({ season, stages: await buildSeasonPlannerStages(seasonTimeline, season) })));
   const monthStages = stageSets.flatMap(({ season, stages }) => stages.map((stage) => ({ season, stage })))
     .filter(({ stage }) => stage.plannerDate && seasonPlannerDateKey(stage.plannerDate).startsWith(seasonPlannerMonth));
-  const completed = stageSets.reduce((count, { season, stages }) => count + stages.filter((stage) => new Set(seasonProgressState()[seasonProgressKey(season)] || []).has(stage.key)).length, 0);
+  const focus = seasonPlannerFocus(seasonTimeline);
+  const focusStages = stageSets.find(({ season }) => season === focus)?.stages || [];
+  const completed = focusStages.filter((stage) => seasonStageCompleted(focus, stage)).length;
   const todayKey = koreaToday();
   document.querySelector('#season-planner-subtitle').textContent = `${seasonTimeline.industry_label || '내 가게'} · ${seasonPlannerMonthLabel(seasonPlannerMonth)}`;
   document.querySelector('#season-opportunity-count').textContent = `${monthStages.length}개`;
   document.querySelector('#season-complete-count').textContent = `${completed}개`;
-  document.querySelector('#season-now-count').textContent = `${monthStages.filter(({ stage }) => seasonPlannerDateKey(stage.plannerDate) === todayKey).length}개`;
+  document.querySelector('#season-now-count').textContent = `${focusStages.filter((stage) => seasonPlannerDateKey(stage.plannerDate) === todayKey).length}개`;
   document.querySelector('#season-calendar-title').textContent = seasonPlannerMonthLabel(seasonPlannerMonth);
   const [monthYear, monthNumber] = seasonPlannerMonth.split('-').map(Number);
   const first = new Date(monthYear, monthNumber - 1, 1);
@@ -1323,28 +1367,26 @@ async function renderSeasonPlanner(seasonTimeline) {
     cell.addEventListener('click', () => { seasonPlannerSelectedDate = key; void renderSeasonPlanner(seasonTimeline); });
     return cell;
   }));
-  const focus = seasonPlannerFocus(seasonTimeline);
-  const selectedEvents = monthStages.filter(({ stage }) => seasonPlannerDateKey(stage.plannerDate) === seasonPlannerSelectedDate);
-  const selectedDate = seasonPlannerDate(seasonPlannerSelectedDate);
-  document.querySelector('#season-focus-badge').textContent = selectedDate ? `${reportMonthDay(selectedDate)} 할 일` : '준비 일정';
-  document.querySelector('#season-focus-title').textContent = selectedEvents.length ? `${reportMonthDay(selectedDate)}에 준비할 일` : `${reportMonthDay(selectedDate)}에는 예정된 시즌 준비가 없어요`;
-  document.querySelector('#season-focus-copy').textContent = selectedEvents.length
-    ? '날짜를 바꾸면 그 날짜의 시즌 준비 단계만 보여드려요.'
-    : '달력에서 파란 일정이 있는 날짜를 선택해 보세요.';
+  document.querySelector('#season-focus-badge').textContent = focus ? `${Number(focus.start_month)}월 ${Number(focus.start_day)}일 시작` : '준비 일정';
+  document.querySelector('#season-focus-title').textContent = focus ? `${focus.name} 준비 일정` : '시즌을 선택해 주세요';
+  document.querySelector('#season-focus-copy').textContent = focusStages.length
+    ? '선택한 시즌의 준비 항목을 누르면 완료 상태가 저장됩니다.'
+    : '시즌 목록에서 대목을 선택해 준비 일정을 확인해 보세요.';
   const focusList = document.querySelector('#season-focus-stages');
-  focusList.replaceChildren(...selectedEvents.map(({ season, stage }, index) => {
+  focusList.replaceChildren(...focusStages.map((stage, index) => {
     const item = document.createElement('li');
     const button = document.createElement('button');
-    const done = new Set(seasonProgressState()[seasonProgressKey(season)] || []).has(stage.key);
+    const done = seasonStageCompleted(focus, stage);
     button.type = 'button'; button.className = done ? 'done' : '';
-    const title = document.createElement('b'); title.textContent = `${index + 1}. ${season.name} · ${stage.name}`;
-    const date = document.createElement('span'); date.textContent = `${reportMonthDay(stage.plannerDate)} · ${done ? '완료' : '눌러서 완료'}`;
-    button.append(title, date); button.addEventListener('click', () => toggleSeasonStage(season, stage));
+    const title = document.createElement('b'); title.textContent = `${index + 1}. ${stage.name}`;
+    const date = document.createElement('span'); date.textContent = `${reportMonthDay(stage.plannerDate)} · ${done ? '완료 ✓' : '눌러서 완료'}`;
+    button.append(title, date); button.addEventListener('click', () => toggleSeasonStage(focus, stage));
     item.append(button); return item;
   }));
   const other = document.querySelector('#season-other-list');
   other.replaceChildren(...seasons.map((season) => {
     const button = document.createElement('button'); button.type = 'button';
+    if (`${season.key}:${season.start_date}` === seasonPlannerFocusKey || (!seasonPlannerFocusKey && season === focus)) button.classList.add('selected');
     const title = document.createElement('b'); title.textContent = season.name;
     const copy = document.createElement('span'); copy.textContent = `${Number(season.start_month)}월 ${Number(season.start_day)}일 시작`;
     button.append(title, copy); button.addEventListener('click', () => { seasonPlannerFocusKey = `${season.key}:${season.start_date}`; void renderSeasonPlanner(seasonTimeline); });

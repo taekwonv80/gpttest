@@ -148,6 +148,59 @@ async function loadSyncedSeasonProgress() {
   }
 }
 
+async function loadSyncedSeasonSettings() {
+  if (!keywordSyncEndpoint) return;
+  try {
+    const response = await fetch(`${keywordSyncEndpoint}/season-settings`, { cache: 'no-store' });
+    const remote = await response.json().catch(() => ({}));
+    if (!response.ok || !Array.isArray(remote.customSeasons)) return;
+    const localSeasons = readStoredValue(CUSTOM_SEASON_STORAGE, []);
+    const seasonsByKey = new Map((Array.isArray(remote.customSeasons) ? remote.customSeasons : []).map((season) => [season.key, season]));
+    (Array.isArray(localSeasons) ? localSeasons : []).forEach((season) => { if (!seasonsByKey.has(season.key)) seasonsByKey.set(season.key, season); });
+    const customSeasons = [...seasonsByKey.values()];
+    const localOverrides = readStoredValue(SEASON_OVERRIDE_STORAGE, {});
+    const overrides = { ...localOverrides, ...(remote.overrides || {}) };
+    const selectedSeason = remote.selectedSeason || localStorage.getItem(SEASON_SELECTION_STORAGE) || '';
+    localStorage.setItem(CUSTOM_SEASON_STORAGE, JSON.stringify(customSeasons));
+    localStorage.setItem(SEASON_OVERRIDE_STORAGE, JSON.stringify(overrides));
+    if (selectedSeason) {
+      seasonPlannerFocusKey = selectedSeason.split(':')[0];
+      localStorage.setItem(SEASON_SELECTION_STORAGE, seasonPlannerFocusKey);
+    }
+    const serverKeys = new Set(remote.customSeasons.map((season) => season.key));
+    const hasLocalChanges = customSeasons.some((season) => !serverKeys.has(season.key))
+      || Object.keys(localOverrides).some((key) => !Object.hasOwn(remote.overrides || {}, key))
+      || Boolean(selectedSeason && selectedSeason !== remote.selectedSeason);
+    if (hasLocalChanges && sessionStorage.getItem(KEYWORD_SYNC_KEY_STORAGE)) void saveSyncedSeasonSettings();
+  } catch {
+    // Use the local season settings when the sync service is unavailable.
+  }
+}
+
+async function saveSyncedSeasonSettings() {
+  if (!keywordSyncEndpoint) return;
+  const response = await fetch(`${keywordSyncEndpoint}/season-settings`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-tracker-key': trackerAdminKey() },
+    body: JSON.stringify({
+      customSeasons: readStoredValue(CUSTOM_SEASON_STORAGE, []),
+      selectedSeason: seasonPlannerFocusKey,
+      overrides: readStoredValue(SEASON_OVERRIDE_STORAGE, {}),
+    }),
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(payload.error || '시즌 설정을 서버에 저장하지 못했습니다.');
+  localStorage.setItem(CUSTOM_SEASON_STORAGE, JSON.stringify(payload.customSeasons));
+  localStorage.setItem(SEASON_OVERRIDE_STORAGE, JSON.stringify(payload.overrides));
+}
+
+function saveSeasonSettingsInBackground() {
+  void saveSyncedSeasonSettings().catch((error) => {
+    const placeData = document.querySelector('#season-place-data');
+    if (placeData) placeData.textContent = `${error.message} 이 브라우저에는 저장했습니다.`;
+  });
+}
+
 function isNewKeyword(value) {
   const added = Date.parse(keywordAddedAt[value]);
   return Number.isFinite(added) && Date.now() - added >= 0 && Date.now() - added < 7 * 24 * 60 * 60 * 1000;
@@ -431,6 +484,7 @@ async function loadServerTracker() {
     campaignWeeklyData = campaignWeeklyResponse.ok ? await campaignWeeklyResponse.json() : {};
     const sync = syncResponse.ok ? await syncResponse.json() : {};
     keywordSyncEndpoint = typeof sync.endpoint === 'string' ? sync.endpoint.replace(/\/$/, '') : '';
+    await loadSyncedSeasonSettings();
     void loadSyncedActivities();
     void loadSyncedSeasonProgress();
     if (keywordSyncEndpoint) {
@@ -568,6 +622,7 @@ document.querySelector('#season-add-form').addEventListener('submit', (event) =>
   const items = readStoredValue(CUSTOM_SEASON_STORAGE, []);
   items.push({ key: `custom-${Date.now()}`, name: String(form.get('name')).trim(), start_month: month, start_day: day, end_month: month, end_day: day, d_minus: Number(form.get('prepare')) || 0, desc: '직접 등록한 일정' });
   localStorage.setItem(CUSTOM_SEASON_STORAGE, JSON.stringify(items));
+  saveSeasonSettingsInBackground();
   event.currentTarget.reset(); document.querySelector('#season-add-dialog').close();
   const timeline = annualSeasonTimeline(currentStoreProfile); void renderSeasonGuide(timeline); void renderSeasonPlanner(timeline);
 });
@@ -613,6 +668,7 @@ seasonEditForm.addEventListener('submit', (event) => {
   const overrides = readStoredValue(SEASON_OVERRIDE_STORAGE, {});
   overrides[key] = { name: String(form.get('name')).trim(), start_month: Number(form.get('month')), start_day: Number(form.get('day')), d_minus: Number(form.get('prepare')) || 0 };
   localStorage.setItem(SEASON_OVERRIDE_STORAGE, JSON.stringify(overrides));
+  saveSeasonSettingsInBackground();
   document.querySelector('#season-edit-dialog').close(); const timeline = annualSeasonTimeline(currentStoreProfile); void renderSeasonGuide(timeline); void renderSeasonPlanner(timeline);
 });
 
@@ -1408,6 +1464,7 @@ async function renderSeasonPlanner(seasonTimeline) {
     button.append(title, copy); button.addEventListener('click', () => {
       seasonPlannerFocusKey = season.key;
       localStorage.setItem(SEASON_SELECTION_STORAGE, seasonPlannerFocusKey);
+      saveSeasonSettingsInBackground();
       void renderSeasonPlanner(seasonTimeline);
     });
     return button;

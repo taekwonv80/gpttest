@@ -192,7 +192,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders(env, request) });
-    if (!["/keywords", "/activity", "/season-progress", "/ai/generate"].includes(url.pathname)) return json({ error: "Not found" }, env, 404, request);
+    if (!["/keywords", "/activity", "/season-progress", "/season-settings", "/ai/generate"].includes(url.pathname)) return json({ error: "Not found" }, env, 404, request);
 
     try {
       if (url.pathname === "/activity") {
@@ -232,6 +232,35 @@ export default {
         config.season_progress = progress;
         await writeRepositoryJson(env, "data/activity_logs.json", config, sha, "data: update season preparation progress");
         return json({ progress }, env, 200, request);
+      }
+
+      if (url.pathname === "/season-settings") {
+        const { config, sha } = await readRepositoryJson(env, "data/activity_logs.json");
+        const settings = config.season_settings && typeof config.season_settings === "object" ? config.season_settings : {};
+        if (request.method === "GET") return json({
+          customSeasons: Array.isArray(settings.custom_seasons) ? settings.custom_seasons : [],
+          selectedSeason: String(settings.selected_season || ""),
+          overrides: settings.overrides && typeof settings.overrides === "object" ? settings.overrides : {},
+        }, env, 200, request);
+        if (request.method !== "POST") return json({ error: "Method not allowed" }, env, 405, request);
+        if (request.headers.get("x-tracker-key") !== env.ADMIN_KEY) return json({ error: "동기화키가 맞지 않습니다." }, env, 401, request);
+
+        const body = await request.json();
+        const customSeasons = body.customSeasons;
+        const selectedSeason = String(body.selectedSeason || "");
+        const overrides = body.overrides && typeof body.overrides === "object" && !Array.isArray(body.overrides) ? body.overrides : {};
+        if (!Array.isArray(customSeasons) || customSeasons.length > 100 || selectedSeason.length > 120 || customSeasons.some((item) => {
+          return !item || typeof item !== "object" || !/^custom-[\w-]{1,80}$/.test(String(item.key || ""))
+            || !String(item.name || "").trim() || String(item.name).length > 30
+            || !Number.isInteger(Number(item.start_month)) || Number(item.start_month) < 1 || Number(item.start_month) > 12
+            || !Number.isInteger(Number(item.start_day)) || Number(item.start_day) < 1 || Number(item.start_day) > 31
+            || !Number.isInteger(Number(item.end_month)) || Number(item.end_month) < 1 || Number(item.end_month) > 12
+            || !Number.isInteger(Number(item.end_day)) || Number(item.end_day) < 1 || Number(item.end_day) > 31
+            || !Number.isInteger(Number(item.d_minus)) || Number(item.d_minus) < 0 || Number(item.d_minus) > 90;
+        })) return json({ error: "시즌 설정을 확인해 주세요." }, env, 400, request);
+        config.season_settings = { custom_seasons: customSeasons, selected_season: selectedSeason, overrides };
+        await writeRepositoryJson(env, "data/activity_logs.json", config, sha, "data: update season settings");
+        return json({ customSeasons, selectedSeason, overrides }, env, 200, request);
       }
 
       if (url.pathname === "/ai/generate") {

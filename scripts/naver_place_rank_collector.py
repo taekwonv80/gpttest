@@ -324,7 +324,13 @@ async def collect_measurements(config: dict[str, Any]) -> list[dict[str, Any]]:
     trends = await collect_keyword_trends(keywords)
     measurements = []
     for keyword in keywords:
-        cards = (await public_result_cards(keyword))[:MAX_TRACKED_RANK]
+        try:
+            cards = (await public_result_cards(keyword))[:MAX_TRACKED_RANK]
+        except RankCollectionError as error:
+            # One unavailable Naver result page must not discard measurements
+            # already collected for the other keywords.
+            print(f"순위 수집 건너뜀: {keyword} · {error}")
+            continue
         match = find_rank(cards, targets)
         measurements.append(
             {
@@ -346,7 +352,7 @@ async def collect_measurements(config: dict[str, Any]) -> list[dict[str, Any]]:
 def append_history(history: dict[str, Any], measurements: list[dict[str, Any]], place_id: str) -> dict[str, Any]:
     existing = list(history.get("measurements") or [])
     captured_keywords = {item["keyword"] for item in measurements}
-    captured_at = measurements[0]["measured_at"] if measurements else ""
+    captured_at = max((item["measured_at"] for item in measurements), default="")
     existing = [
         item for item in existing
         if not (item.get("keyword") in captured_keywords and item.get("measured_at") == captured_at)
@@ -411,12 +417,14 @@ def main() -> None:
     config = read_json(CONFIG_PATH, {})
     history = read_json(HISTORY_PATH, {"schema_version": 1, "measurements": []})
     measurements = asyncio.run(collect_measurements(config))
+    if not measurements:
+        raise RankCollectionError("저장할 순위 측정 결과가 없습니다.")
     dashboard_url = os.environ.get("DASHBOARD_URL", "https://taekwonv80.github.io/gpttest")
+    place_id = str((config.get("place") or {}).get("id") or "")
+    write_json(HISTORY_PATH, append_history(history, measurements, place_id))
     webhook_url = os.environ.get("SLACK_WEBHOOK_URL", "").strip()
     if webhook_url:
         send_slack(webhook_url, slack_payload(measurements, history, dashboard_url))
-    place_id = str((config.get("place") or {}).get("id") or "")
-    write_json(HISTORY_PATH, append_history(history, measurements, place_id))
     print(f"순위 측정 완료: {', '.join(item['keyword'] for item in measurements)}")
 
 

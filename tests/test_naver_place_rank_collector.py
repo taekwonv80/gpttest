@@ -1,6 +1,8 @@
+import asyncio
 import importlib.util
 from pathlib import Path
 import unittest
+from unittest.mock import AsyncMock, patch
 
 
 MODULE_PATH = Path(__file__).parents[1] / "scripts" / "naver_place_rank_collector.py"
@@ -41,6 +43,37 @@ class NaverPlaceRankCollectorTests(unittest.TestCase):
         saved = collector.append_history(history, [measurement], "1827896507")
         self.assertEqual(saved["place_id"], "1827896507")
         self.assertEqual(saved["measurements"][0]["rank"], 8)
+
+    def test_measurement_failure_skips_keyword_and_keeps_later_results(self):
+        config = {
+            "place": {"name": "택이네", "aliases": []},
+            "keywords": ["첫키워드", "실패키워드", "마지막키워드"],
+        }
+
+        async def result_cards(keyword):
+            if keyword == "실패키워드":
+                raise collector.RankCollectionError("검색 결과를 읽지 못했습니다")
+            return ["택이네\n한식"]
+
+        with (
+            patch.object(collector, "collect_keyword_volumes", return_value={key: collector.pending_volume() for key in config["keywords"]}),
+            patch.object(collector, "collect_keyword_trends", new=AsyncMock(return_value={key: [] for key in config["keywords"]})),
+            patch.object(collector, "public_result_cards", side_effect=result_cards),
+        ):
+            results = asyncio.run(collector.collect_measurements(config))
+
+        self.assertEqual([item["keyword"] for item in results], ["첫키워드", "마지막키워드"])
+
+    def test_history_updated_at_uses_latest_measurement(self):
+        results = collector.append_history(
+            {"schema_version": 1, "measurements": []},
+            [
+                {"keyword": "첫키워드", "measured_at": "2026-11-28T09:00:00+09:00"},
+                {"keyword": "마지막키워드", "measured_at": "2026-11-28T09:05:00+09:00"},
+            ],
+            "1827896507",
+        )
+        self.assertEqual(results["updated_at"], "2026-11-28T09:05:00+09:00")
 
     def test_search_volume_uses_exact_keyword_row(self):
         result = collector.search_volume(

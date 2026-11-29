@@ -1347,10 +1347,13 @@ async function buildSeasonPlannerStages(seasonTimeline, season) {
   const startDay = ymdToUtcDay(season.start_date);
   const todayDay = ymdToUtcDay(koreaToday());
   if (startDay === null || todayDay === null) return [];
+  const dMinus = Number(season.d_minus);
+  const actualDaysUntil = startDay - todayDay;
+  const daysUntil = actualDaysUntil >= 0 && actualDaysUntil <= dMinus ? actualDaysUntil : dMinus;
   const { buildDashboardSeasonStageTimeline } = await loadSeasonStageModule();
   const timeline = buildDashboardSeasonStageTimeline({
-    season: { ...season, dMinus: Number(season.d_minus), industries: [seasonTimeline.industry_label] },
-    daysUntil: startDay - todayDay,
+    season: { ...season, dMinus, industries: [seasonTimeline.industry_label] },
+    daysUntil,
     seasonDay: startDay,
     industryLabel: seasonTimeline.industry_label,
   });

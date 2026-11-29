@@ -33,6 +33,7 @@ let seasonPlannerMonth = '';
 const savedSeasonSelection = localStorage.getItem(SEASON_SELECTION_STORAGE) || '';
 let seasonPlannerFocusKey = savedSeasonSelection.split(':')[0];
 let seasonPlannerRenderRequest = 0;
+let seasonSettingsWriteQueue = Promise.resolve();
 let seasonPlannerSelectedDate = '';
 let trackedKeywords = (storedKeywords || DEFAULT_KEYWORDS).map((keyword) => (
   keyword.value === '장현동맛집' && keyword.volume === '1,350' && !Number.isInteger(keyword.monthlySearches)
@@ -177,21 +178,28 @@ async function loadSyncedSeasonSettings() {
   }
 }
 
-async function saveSyncedSeasonSettings() {
-  if (!keywordSyncEndpoint) return;
-  const response = await fetch(`${keywordSyncEndpoint}/season-settings`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-tracker-key': trackerAdminKey() },
-    body: JSON.stringify({
-      customSeasons: readStoredValue(CUSTOM_SEASON_STORAGE, []),
-      selectedSeason: seasonPlannerFocusKey,
-      overrides: readStoredValue(SEASON_OVERRIDE_STORAGE, {}),
-    }),
-  });
-  const payload = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(payload.error || '시즌 설정을 서버에 저장하지 못했습니다.');
-  localStorage.setItem(CUSTOM_SEASON_STORAGE, JSON.stringify(payload.customSeasons));
-  localStorage.setItem(SEASON_OVERRIDE_STORAGE, JSON.stringify(payload.overrides));
+function saveSyncedSeasonSettings() {
+  if (!keywordSyncEndpoint) return Promise.resolve();
+  const settings = {
+    customSeasons: readStoredValue(CUSTOM_SEASON_STORAGE, []),
+    selectedSeason: seasonPlannerFocusKey,
+    overrides: readStoredValue(SEASON_OVERRIDE_STORAGE, {}),
+  };
+  const save = async () => {
+    const response = await fetch(`${keywordSyncEndpoint}/season-settings`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-tracker-key': trackerAdminKey() },
+      body: JSON.stringify(settings),
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (response.status === 401) sessionStorage.removeItem(KEYWORD_SYNC_KEY_STORAGE);
+    if (!response.ok) throw new Error(payload.error || '시즌 설정을 서버에 저장하지 못했습니다.');
+    localStorage.setItem(CUSTOM_SEASON_STORAGE, JSON.stringify(payload.customSeasons));
+    localStorage.setItem(SEASON_OVERRIDE_STORAGE, JSON.stringify(payload.overrides));
+  };
+  const pending = seasonSettingsWriteQueue.catch(() => {}).then(save);
+  seasonSettingsWriteQueue = pending;
+  return pending;
 }
 
 function saveSeasonSettingsInBackground() {

@@ -1429,15 +1429,16 @@ async function renderSeasonPlanner(seasonTimeline) {
     const day = index - offset + 1;
     const date = new Date(monthYear, monthNumber - 1, day);
     const key = seasonPlannerDateKey(date);
-    const events = monthStages.filter(({ stage }) => seasonPlannerDateKey(stage.plannerDate) === key);
+    const events = focusStages.filter((stage) => seasonPlannerDateKey(stage.plannerDate) === key);
     cell.type = 'button';
-    cell.className = `season-day${key === todayKey ? ' today' : ''}${key === seasonPlannerSelectedDate ? ' selected' : ''}${events.length ? ' has-event' : ''}`;
+    const hasCompletedEvent = events.some((stage) => seasonStageCompleted(focus, stage));
+    cell.className = `season-day${key === todayKey ? ' today' : ''}${key === seasonPlannerSelectedDate ? ' selected' : ''}${events.length ? ' has-event focus-event' : ''}${hasCompletedEvent ? ' event-done' : ''}`;
     const number = document.createElement('b');
     number.textContent = String(day);
     cell.append(number);
     events.slice(0, 2).forEach(({ stage }) => {
       const label = document.createElement('span');
-      label.textContent = stage.name;
+      label.textContent = `${seasonStageCompleted(focus, stage) ? '✓ ' : ''}${stage.name}`;
       cell.append(label);
     });
     cell.addEventListener('click', () => { seasonPlannerSelectedDate = key; void renderSeasonPlanner(seasonTimeline); });

@@ -1410,7 +1410,7 @@ async function renderSeasonPlanner(seasonTimeline) {
   const todayKey = koreaToday();
   document.querySelector('#season-planner-subtitle').textContent = `${seasonTimeline.industry_label || '내 가게'} · ${seasonPlannerMonthLabel(seasonPlannerMonth)}`;
   document.querySelector('#season-selected-name').textContent = focus?.name || '';
-  document.querySelector('#season-opportunity-count').textContent = `${monthStages.length}개`;
+  document.querySelector('#season-opportunity-count').textContent = `${focusStages.filter((stage) => seasonPlannerDateKey(stage.plannerDate).startsWith(seasonPlannerMonth)).length}개`;
   document.querySelector('#season-complete-count').textContent = `${completed}개`;
   document.querySelector('#season-now-count').textContent = `${focusStages.filter((stage) => seasonPlannerDateKey(stage.plannerDate) === todayKey).length}개`;
   document.querySelector('#season-calendar-title').textContent = seasonPlannerMonthLabel(seasonPlannerMonth);

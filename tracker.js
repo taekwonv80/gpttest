@@ -874,7 +874,7 @@ function renderWeeklyAdReport() {
   });
   const points = chartPoints.map((point) => `${point.x},${point.y}`).join(' ');
   const marker = (label, value) => { const point = chartPoints.find((item) => item.clicks === value); const labelY = point.y < 28 ? point.y + 18 : point.y - 10; return `<circle class="trend-marker" cx="${point.x}" cy="${point.y}" r="4"/><text class="trend-marker-label" x="${point.x}" y="${labelY}" text-anchor="middle">${label} ${weeklyAdNumber(value)}클릭</text>`; };
-  const compactDate = (date) => { const value = reportDateFromYmd(date); return `${value.getMonth() + 1}${String(value.getDate()).padStart(2, '0')}`; };
+  const compactDate = (date) => String(reportDateFromYmd(date).getDate());
   const checkedMarkers = chartPoints.slice(1, -1).filter((point, index) => {
     const previous = chartPoints[index]; const next = chartPoints[index + 2];
     return ((point.clicks > previous.clicks && point.clicks > next.clicks) || (point.clicks < previous.clicks && point.clicks < next.clicks)) && point.clicks !== max && point.clicks !== min;

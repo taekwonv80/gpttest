@@ -998,8 +998,9 @@ function renderWeeklyAdReport() {
     const width = Math.min(24, Math.max(6, dayWidth * 0.4));
     const x = Math.max(0, Math.min(600 - width, point.x - width / 2));
     const date = reportDateFromYmd(point.date);
-    const dayName = date.getDay() === 6 ? '토요일' : '일요일';
-    return `<rect class="trend-weekend-band" x="${x.toFixed(1)}" y="0" width="${width.toFixed(1)}" height="150" rx="2"><title>${dayName} ${reportMonthDay(date)} · ${weeklyAdNumber(point.clicks)}클릭</title></rect>`;
+    const isSunday = date.getDay() === 0;
+    const dayName = isSunday ? '일요일' : '토요일';
+    return `<rect class="trend-weekend-band${isSunday ? ' sunday' : ''}" x="${x.toFixed(1)}" y="0" width="${width.toFixed(1)}" height="150" rx="2"><title>${dayName} ${reportMonthDay(date)} · ${weeklyAdNumber(point.clicks)}클릭</title></rect>`;
   }).join('');
   const marker = (label, value) => { const point = chartPoints.find((item) => item.clicks === value); const labelY = point.y < 28 ? point.y + 18 : point.y - 10; return `<circle class="trend-marker" cx="${point.x}" cy="${point.y}" r="4"/><text class="trend-marker-label" x="${point.x}" y="${labelY}" text-anchor="middle">${label} ${weeklyAdNumber(value)}클릭</text>`; };
   const compactDate = (date) => String(reportDateFromYmd(date).getDate());

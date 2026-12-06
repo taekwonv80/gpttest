@@ -18,7 +18,7 @@ concurrency:
 jobs:
   collect-rank:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
       NAVER_CUSTOMER_ID: ${{ secrets.NAVER_CUSTOMER_ID }}

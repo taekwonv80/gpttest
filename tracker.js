@@ -432,15 +432,31 @@ function rankPresentation(keyword) {
   return { value: null, suffix: '', label: PENDING_RANK, measured: false };
 }
 
+function rankChangePresentation(keyword) {
+  const measurements = rankHistory
+    .filter((item) => item.keyword === keyword?.value)
+    .sort((left, right) => String(left.measured_at).localeCompare(String(right.measured_at)));
+  if (!Number.isInteger(measurements.at(-1)?.rank)) {
+    return { label: '비교 불가', className: 'pending', ariaLabel: '최근 측정에서 순위를 찾지 못해 비교할 수 없습니다' };
+  }
+  const points = measurements.filter((item) => Number.isInteger(item.rank));
+  if (points.length < 2) return { label: '비교 대기', className: 'pending', ariaLabel: '비교할 이전 순위가 없습니다' };
+  const change = points.at(-2).rank - points.at(-1).rank;
+  if (change > 0) return { label: `↑ ${change}위`, className: 'up', ariaLabel: `${change}위 상승` };
+  if (change < 0) return { label: `↓ ${Math.abs(change)}위`, className: 'down', ariaLabel: `${Math.abs(change)}위 하락` };
+  return { label: '–', className: 'same', ariaLabel: '직전 측정과 변화 없음' };
+}
+
 function renderKeywords() {
   const list = document.querySelector('#keyword-list');
   const current = selectedKeywordData();
   selectedKeyword = current?.value || '';
   list.innerHTML = trackedKeywords.map((keyword) => {
     const presentation = rankPresentation(keyword);
+    const change = rankChangePresentation(keyword);
     return `
     <button class="keyword-row ${keyword.value === selectedKeyword ? 'selected' : ''}" type="button" data-keyword="${keyword.value}" aria-pressed="${keyword.value === selectedKeyword}">
-      <b class="keyword-rank">${presentation.partial ? `<small>${presentation.label}</small>` : presentation.value === null ? PENDING_RANK : `${presentation.value}<small>${presentation.suffix}</small>`}</b><span class="star ${keyword.value === primaryKeyword ? 'selected' : ''}" data-primary-keyword="${keyword.value}" role="button" aria-pressed="${keyword.value === primaryKeyword}" tabindex="0" aria-label="${keyword.value}을 가장 중요한 거점키워드로 선택">★</span><strong>${keyword.value}</strong>
+      <b class="keyword-rank">${presentation.partial ? `<small>${presentation.label}</small>` : presentation.value === null ? PENDING_RANK : `${presentation.value}<small>${presentation.suffix}</small>`}</b><span class="keyword-rank-change ${change.className}" aria-label="${change.ariaLabel}">${change.label}</span><span class="star ${keyword.value === primaryKeyword ? 'selected' : ''}" data-primary-keyword="${keyword.value}" role="button" aria-pressed="${keyword.value === primaryKeyword}" tabindex="0" aria-label="${keyword.value}을 가장 중요한 거점키워드로 선택">★</span><strong>${keyword.value}</strong>
       ${keyword.value === primaryKeyword ? '<em>가장 중요한 거점키워드</em>' : isNewKeyword(keyword.value) ? '<em>새로 등록한 추적키워드</em>' : ''}
       <span class="volume">${searchVolumeLabel(keyword.volume, keyword.zeroVolumeDevice)}</span>
     </button>`;

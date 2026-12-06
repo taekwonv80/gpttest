@@ -990,6 +990,17 @@ function renderWeeklyAdReport() {
     return { x, y: 150 - row.clicks / max * 125, clicks: row.clicks, date: row.date };
   });
   const points = chartPoints.map((point) => `${point.x},${point.y}`).join(' ');
+  const weekendBands = chartPoints.filter((point) => {
+    const date = reportDateFromYmd(point.date);
+    return date && (date.getDay() === 0 || date.getDay() === 6);
+  }).map((point) => {
+    const dayWidth = 600 / Math.max(chartDuration / 86400000, 1);
+    const width = Math.min(24, Math.max(6, dayWidth * 0.4));
+    const x = Math.max(0, Math.min(600 - width, point.x - width / 2));
+    const date = reportDateFromYmd(point.date);
+    const dayName = date.getDay() === 6 ? '토요일' : '일요일';
+    return `<rect class="trend-weekend-band" x="${x.toFixed(1)}" y="0" width="${width.toFixed(1)}" height="150" rx="2"><title>${dayName} ${reportMonthDay(date)} · ${weeklyAdNumber(point.clicks)}클릭</title></rect>`;
+  }).join('');
   const marker = (label, value) => { const point = chartPoints.find((item) => item.clicks === value); const labelY = point.y < 28 ? point.y + 18 : point.y - 10; return `<circle class="trend-marker" cx="${point.x}" cy="${point.y}" r="4"/><text class="trend-marker-label" x="${point.x}" y="${labelY}" text-anchor="middle">${label} ${weeklyAdNumber(value)}클릭</text>`; };
   const compactDate = (date) => String(reportDateFromYmd(date).getDate());
   const checkedMarkers = chartPoints.slice(1, -1).filter((point, index) => {
@@ -998,29 +1009,19 @@ function renderWeeklyAdReport() {
   }).map((point) => {
     const isPeak = point.y < chartPoints[chartPoints.indexOf(point) - 1].y;
     const labelY = isPeak ? Math.max(point.y - 10, 12) : Math.min(point.y + 16, 148);
-    const date = reportDateFromYmd(point.date);
-    const weekendClass = date && (date.getDay() === 0 || date.getDay() === 6) ? ' weekend-date' : '';
-    return `<circle class="trend-check-marker" cx="${point.x}" cy="${point.y}" r="2.5"/><text class="trend-check-label" x="${point.x}" y="${labelY}" text-anchor="middle">${weeklyAdNumber(point.clicks)}<tspan class="trend-check-date${weekendClass}">(${compactDate(point.date)})</tspan></text>`;
+    return `<circle class="trend-check-marker" cx="${point.x}" cy="${point.y}" r="2.5"/><text class="trend-check-label" x="${point.x}" y="${labelY}" text-anchor="middle">${weeklyAdNumber(point.clicks)}(${compactDate(point.date)})</text>`;
   }).join('');
   document.querySelector('#weekly-ad-trend-name').textContent = weeklyAdType === '전체' ? '전체 광고' : weeklyAdType;
   document.querySelector('#weekly-place-trend-stats').textContent = `최대 ${weeklyAdNumber(max)}클릭 (${reportMonthDay(maxRow.date)}) · 최소 ${weeklyAdNumber(min)}클릭 (${reportMonthDay(minRow.date)})`;
   document.querySelector('#weekly-place-trend-chart').setAttribute('aria-label', `${weeklyAdType === '전체' ? '전체 광고' : weeklyAdType} 클릭 추이`);
-  document.querySelector('#weekly-place-trend-chart').innerHTML = `<line x1="0" y1="150" x2="600" y2="150"/><polyline points="${points}"/>${marker('최대', max)}${marker('최소', min)}${checkedMarkers}`;
+  document.querySelector('#weekly-place-trend-chart').innerHTML = `${weekendBands}<line x1="0" y1="150" x2="600" y2="150"/><polyline points="${points}"/>${marker('최대', max)}${marker('최소', min)}${checkedMarkers}`;
   const labelCount = weeklyAdPeriod === '7' ? 7 : 6;
   const labelDates = Array.from({ length: labelCount }, (_, index) => {
     const date = new Date(displayStart);
     date.setDate(displayStart.getDate() + Math.round(index * ((last - displayStart) / 86400000) / (labelCount - 1)));
     return date;
   });
-  document.querySelector('#weekly-place-trend-labels').replaceChildren(...labelDates.map((date) => {
-    const span = document.createElement('span');
-    span.textContent = reportMonthDay(date);
-    if (date.getDay() === 0 || date.getDay() === 6) {
-      span.className = 'weekend-date';
-      span.title = `${date.getDay() === 6 ? '토요일' : '일요일'} ${reportMonthDay(date)}`;
-    }
-    return span;
-  }));
+  document.querySelector('#weekly-place-trend-labels').replaceChildren(...labelDates.map((date) => { const span = document.createElement('span'); span.textContent = reportMonthDay(date); return span; }));
 }
 
 function weeklyReports() {

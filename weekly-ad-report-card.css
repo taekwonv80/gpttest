@@ -6,3 +6,7 @@
 .weekly-ad-metrics small{overflow:visible!important;text-overflow:clip!important}
 .weekly-ad-metrics em{display:block;margin-top:8px;color:#71829a;font-size:10px;font-style:normal;font-weight:800}
 @media(max-width:650px){.weekly-ad-report{margin:16px 0 20px;padding:16px;border-radius:15px}}
+
+.weekly-place-trend-labels .weekend-date{padding:2px 5px;border-radius:5px;background:#e5ff3f;color:#253100;font-weight:900;box-shadow:0 0 0 1px rgba(184,210,0,.28)}
+
+.weekly-place-trend .trend-check-label .weekend-date{fill:#799800;font-weight:1000}

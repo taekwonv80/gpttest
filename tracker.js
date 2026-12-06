@@ -998,7 +998,9 @@ function renderWeeklyAdReport() {
   }).map((point) => {
     const isPeak = point.y < chartPoints[chartPoints.indexOf(point) - 1].y;
     const labelY = isPeak ? Math.max(point.y - 10, 12) : Math.min(point.y + 16, 148);
-    return `<circle class="trend-check-marker" cx="${point.x}" cy="${point.y}" r="2.5"/><text class="trend-check-label" x="${point.x}" y="${labelY}" text-anchor="middle">${weeklyAdNumber(point.clicks)}(${compactDate(point.date)})</text>`;
+    const date = reportDateFromYmd(point.date);
+    const weekendClass = date && (date.getDay() === 0 || date.getDay() === 6) ? ' weekend-date' : '';
+    return `<circle class="trend-check-marker" cx="${point.x}" cy="${point.y}" r="2.5"/><text class="trend-check-label" x="${point.x}" y="${labelY}" text-anchor="middle">${weeklyAdNumber(point.clicks)}<tspan class="trend-check-date${weekendClass}">(${compactDate(point.date)})</tspan></text>`;
   }).join('');
   document.querySelector('#weekly-ad-trend-name').textContent = weeklyAdType === '전체' ? '전체 광고' : weeklyAdType;
   document.querySelector('#weekly-place-trend-stats').textContent = `최대 ${weeklyAdNumber(max)}클릭 (${reportMonthDay(maxRow.date)}) · 최소 ${weeklyAdNumber(min)}클릭 (${reportMonthDay(minRow.date)})`;
@@ -1010,7 +1012,15 @@ function renderWeeklyAdReport() {
     date.setDate(displayStart.getDate() + Math.round(index * ((last - displayStart) / 86400000) / (labelCount - 1)));
     return date;
   });
-  document.querySelector('#weekly-place-trend-labels').replaceChildren(...labelDates.map((date) => { const span = document.createElement('span'); span.textContent = reportMonthDay(date); return span; }));
+  document.querySelector('#weekly-place-trend-labels').replaceChildren(...labelDates.map((date) => {
+    const span = document.createElement('span');
+    span.textContent = reportMonthDay(date);
+    if (date.getDay() === 0 || date.getDay() === 6) {
+      span.className = 'weekend-date';
+      span.title = `${date.getDay() === 6 ? '토요일' : '일요일'} ${reportMonthDay(date)}`;
+    }
+    return span;
+  }));
 }
 
 function weeklyReports() {

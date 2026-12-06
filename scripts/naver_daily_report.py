@@ -1037,6 +1037,30 @@ def build_dashboard_payload(
     }
 
 
+def merge_dashboard_daily_history(
+    daily: dict[date, dict[str, dict[str, Any]]],
+    previous_payload: dict[str, Any],
+) -> dict[date, dict[str, dict[str, Any]]]:
+    """Keep older daily campaign rows while refreshing the current API window."""
+    merged: dict[date, dict[str, dict[str, Any]]] = {}
+    for row in previous_payload.get("days", []):
+        if not isinstance(row, dict) or not isinstance(row.get("campaigns"), list):
+            continue
+        try:
+            day = date.fromisoformat(str(row.get("date", "")))
+        except ValueError:
+            continue
+        merged[day] = {
+            str(campaign.get("name")): campaign
+            for campaign in row["campaigns"]
+            if isinstance(campaign, dict) and campaign.get("name") in CATEGORIES
+        }
+        for category in CATEGORIES:
+            merged[day].setdefault(category, blank_metrics(category))
+    merged.update(daily)
+    return merged
+
+
 def calculated(rows: list[dict[str, Any]]) -> dict[str, float]:
     spend = sum(number(row.get("spend")) for row in rows)
     impressions = sum(number(row.get("impressions")) for row in rows)
@@ -1166,6 +1190,7 @@ def main() -> None:
     dashboard_url = os.environ.get("DASHBOARD_URL", DEFAULT_DASHBOARD_URL).strip()
 
     daily, matched = collect_daily_metrics(client, report_date)
+    daily = merge_dashboard_daily_history(daily, read_json(DATA_PATH))
     dashboard = build_dashboard_payload(daily, matched, report_date)
     send_to_slack(webhook_url, slack_payload(dashboard, dashboard_url))
 

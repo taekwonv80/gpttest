@@ -944,7 +944,10 @@ function renderWeeklyAdReport() {
   if (!metrics || !daily.length) return;
   const last = reportDateFromYmd(daily.at(-1).date);
   const days = weeklyAdPeriod === 'all' ? daily.length : Number(weeklyAdPeriod);
-  const start = new Date(last); start.setDate(last.getDate() - days + 1);
+  const start = weeklyAdPeriod === 'all'
+    ? reportDateFromYmd(daily[0].date)
+    : new Date(last);
+  if (weeklyAdPeriod !== 'all') start.setDate(last.getDate() - days + 1);
   const previousStart = new Date(start); previousStart.setDate(start.getDate() - days);
   const total = (rows) => rows.reduce((sum, row) => {
     const items = weeklyAdType === '전체' ? row.campaigns : row.campaigns.filter((item) => item.name === weeklyAdType);

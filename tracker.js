@@ -385,6 +385,10 @@ function renderRankHistory(keyword, detailKeyword = keyword) {
   const detailPoints = rankHistory
     .filter((item) => item.keyword === detailKeyword?.value && Number.isInteger(item.rank) && Date.parse(item.measured_at) >= cutoff)
     .sort((left, right) => String(left.measured_at).localeCompare(String(right.measured_at)));
+  const periodRange = document.querySelector('#rank-period-range');
+  periodRange.textContent = detailPoints.length
+    ? `${performanceDateLabel(detailPoints[0].measured_at)} ~ ${performanceDateLabel(detailPoints.at(-1).measured_at)}`
+    : '기록 없음';
   const detail = document.querySelector('#detail-chart-pending');
   if (!detailPoints.length) {
     detail.textContent = '선택한 기간에 순위 이력이 없습니다.';

@@ -36,7 +36,7 @@ CONFIG_PATH = Path("data/tracker_config.json")
 HISTORY_PATH = Path("data/rank_history.json")
 MAP_SEARCH_URL = "https://map.naver.com/p/search/{query}"
 PUBLIC_TREND_URL = "https://datalab.naver.com/keyword/trendSearch.naver"
-MAX_HISTORY = 3650
+MAX_HISTORY = 50 * 365
 MAX_TRACKED_RANK = 100
 # Naver Map's generated CSS classes can change.  Keep the previous selector
 # during rollout, but prefer the class used by the current public result list.

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "naver-searchad-api",
-  "generated_at": "2026-12-16T01:58:26+09:00",
+  "generated_at": "2026-12-16T19:19:34+09:00",
   "report_date": "2026-12-15",
   "period": {
     "since": "2026-09-17",
@@ -10,7 +10,7 @@
   "coverage": {
     "keywords": "최근 7일·직전 7일·30일·90일 비교",
     "place_search_terms": "네이버 제공 최근 30일",
-    "powerlink_search_terms": "2026-09-15 ~ 2026-12-13 · 89일 누적"
+    "powerlink_search_terms": "2026-09-17 ~ 2026-12-15 · 88일 누적"
   },
   "decision_windows": {
     "7": {
@@ -1274818,6 +1274818,33 @@
       }
     },
     {
+      "category": "파워링크",
+      "value": "시흥능곡역맛집",
+      "impressions": 109,
+      "clicks": 5,
+      "spend": 438,
+      "match_types": [
+        "일치"
+      ],
+      "windows": {
+        "7": {
+          "impressions": 34,
+          "clicks": 2,
+          "spend": 176
+        },
+        "30": {
+          "impressions": 109,
+          "clicks": 5,
+          "spend": 438
+        },
+        "90": {
+          "impressions": 282,
+          "clicks": 12,
+          "spend": 1021
+        }
+      }
+    },
+    {
       "category": "플레이스 검색광고",
       "value": "플랑드르맛집",
       "impressions": 81,
@@ -1274898,33 +1274925,6 @@
           "impressions": 121,
           "clicks": 2,
           "spend": 374
-        }
-      }
-    },
-    {
-      "category": "파워링크",
-      "value": "시흥능곡역맛집",
-      "impressions": 100,
-      "clicks": 4,
-      "spend": 350,
-      "match_types": [
-        "일치"
-      ],
-      "windows": {
-        "7": {
-          "impressions": 25,
-          "clicks": 1,
-          "spend": 88
-        },
-        "30": {
-          "impressions": 100,
-          "clicks": 4,
-          "spend": 350
-        },
-        "90": {
-          "impressions": 273,
-          "clicks": 11,
-          "spend": 933
         }
       }
     },
@@ -1277732,56 +1277732,6 @@
     }
   ],
   "powerlink_days": [
-    {
-      "date": "2026-09-15",
-      "rows": [
-        {
-          "category": "파워링크",
-          "value": "택이네조개전골",
-          "impressions": 112,
-          "clicks": 1,
-          "spend": 172,
-          "match_types": [
-            "확장"
-          ]
-        },
-        {
-          "category": "파워링크",
-          "value": "시흥능곡역맛집",
-          "impressions": 55,
-          "clicks": 1,
-          "spend": 88,
-          "match_types": [
-            "일치"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-09-16",
-      "rows": [
-        {
-          "category": "파워링크",
-          "value": "시흥해물칼국수",
-          "impressions": 1,
-          "clicks": 1,
-          "spend": 88,
-          "match_types": [
-            "일치"
-          ]
-        },
-        {
-          "category": "파워링크",
-          "value": "택이네조개전골",
-          "impressions": 103,
-          "clicks": 1,
-          "spend": 77,
-          "match_types": [
-            "확장"
-          ]
-        }
-      ]
-    },
     {
       "date": "2026-09-17",
       "rows": [
@@ -1280918,6 +1280868,21 @@
           "spend": 77,
           "match_types": [
             "확장"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "rows": [
+        {
+          "category": "파워링크",
+          "value": "시흥능곡역맛집",
+          "impressions": 9,
+          "clicks": 1,
+          "spend": 88,
+          "match_types": [
+            "일치"
           ]
         }
       ]

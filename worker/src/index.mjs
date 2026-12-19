@@ -39,7 +39,7 @@ function normalizeKeywords(value) {
     if (!keyword || keyword.length > 40 || unique.includes(keyword)) continue;
     unique.push(keyword);
   }
-  return unique.length && unique.length <= 30 ? unique : null;
+  return unique.length && unique.length <= 100 ? unique : null;
 }
 
 async function github(env, path, init = {}) {
@@ -286,7 +286,7 @@ export default {
 
       const body = await request.json();
       const keywords = normalizeKeywords(body.keywords);
-      if (!keywords) return json({ error: "키워드를 1~30개, 각 40자 이하로 입력해 주세요." }, env, 400, request);
+      if (!keywords) return json({ error: "키워드를 1~100개, 각 40자 이하로 입력해 주세요." }, env, 400, request);
 
       const { config, sha } = await readTrackerConfig(env);
       config.keywords = keywords;

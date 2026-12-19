@@ -97,5 +97,21 @@
       "text": "오늘 할 일 완료 · 마케팅 메시지·리뷰이벤트 준비",
       "kind": "mission_complete"
     }
-  ]
+  ],
+  "season_settings": {
+    "custom_seasons": [
+      {
+        "key": "custom-1795950130638",
+        "name": "Test",
+        "start_month": 12,
+        "start_day": 28,
+        "end_month": 12,
+        "end_day": 28,
+        "d_minus": 21,
+        "desc": "직접 등록한 일정"
+      }
+    ],
+    "selected_season": "year-end",
+    "overrides": {}
+  }
 }

@@ -809,7 +809,7 @@ function renderMarketingMetrics() {
   const conversions = recent.filter((item) => item.kind === 'conversion');
   const sum = (items, field) => items.reduce((total, item) => total + metricNumber(item[field]), 0);
   const impressions = sum(ads, 'impressions');
-  const inquiries = sum(ads, 'inquiries');
+  const adConversions = ads.reduce((total, item) => total + metricNumber(item.conversions ?? item.inquiries), 0);
   const visits = sum(conversions.filter((item) => item.outcome === '방문' || item.outcome === '예약·주문'), 'count');
   const repeatVisits = sum(conversions.filter((item) => item.outcome === '재방문'), 'count');
   const revenue = sum(conversions, 'revenue');
@@ -820,7 +820,7 @@ function renderMarketingMetrics() {
   const placeReviews = placeSum('reviews_daily_delta');
   const funnel = document.querySelector('#metrics-funnel');
   const funnelItems = [
-    ['노출', impressions, '입력한 광고'], ['전환', inquiries + placeBookings, '전화·문의·예약·길찾기'], ['방문', visits, '직접 확인'], ['재방문', repeatVisits, '직접 확인'],
+    ['노출', impressions, '입력한 광고'], ['전환', adConversions + placeBookings, '전화·문의·예약·길찾기'], ['방문', visits, '직접 확인'], ['재방문', repeatVisits, '직접 확인'],
   ];
   funnel.replaceChildren(...funnelItems.map(([label, value, note]) => {
     const item = document.createElement('article');
@@ -861,6 +861,7 @@ function renderMarketingMetrics() {
   ].map((text) => Object.assign(document.createElement('li'), { textContent: text })));
   const history = document.querySelector('#metrics-history-list');
   const sorted = [...records].sort((left, right) => `${right.date}${right.createdAt || ''}`.localeCompare(`${left.date}${left.createdAt || ''}`)).slice(0, 12);
+  renderMarketingDailySummary(records);
   if (!sorted.length) {
     history.replaceChildren(Object.assign(document.createElement('li'), { className: 'metrics-empty', textContent: '아직 입력한 광고·확정 전환 기록이 없어요.' }));
     return;
@@ -869,12 +870,45 @@ function renderMarketingMetrics() {
     const item = document.createElement('li'); const copy = document.createElement('div'); const title = document.createElement('b'); const detail = document.createElement('span');
     if (record.kind === 'ad') {
       title.textContent = `${record.date} · ${record.channel} 광고${record.campaign ? ` · ${record.campaign}` : ''}`;
-      detail.textContent = `광고비 ${metricNumber(record.spend).toLocaleString('ko-KR')}원 · 노출 ${metricNumber(record.impressions).toLocaleString('ko-KR')} · 클릭 ${metricNumber(record.clicks).toLocaleString('ko-KR')} · 문의 ${metricNumber(record.inquiries).toLocaleString('ko-KR')}`;
+      detail.textContent = `광고비 ${metricNumber(record.spend).toLocaleString('ko-KR')}원 · 노출 ${metricNumber(record.impressions).toLocaleString('ko-KR')} · 클릭 ${metricNumber(record.clicks).toLocaleString('ko-KR')} · 전환 ${metricNumber(record.conversions ?? record.inquiries).toLocaleString('ko-KR')}${record.conversionDetail ? ` · ${record.conversionDetail}` : ''}`;
     } else {
       title.textContent = `${record.date} · ${record.channel} · ${record.outcome} ${metricNumber(record.count).toLocaleString('ko-KR')}건`;
       detail.textContent = `확정 매출 ${metricNumber(record.revenue).toLocaleString('ko-KR')}원${record.memo ? ` · ${record.memo}` : ''}`;
     }
-    copy.append(title, detail); const remove = Object.assign(document.createElement('button'), { type: 'button', textContent: '삭제' }); remove.dataset.metricDelete = record.id; item.append(copy, remove); return item;
+    copy.append(title, detail);
+    const actions = Object.assign(document.createElement('div'), { className: 'metrics-history-actions' });
+    const edit = Object.assign(document.createElement('button'), { type: 'button', textContent: '수정' }); edit.dataset.metricEdit = record.id;
+    const remove = Object.assign(document.createElement('button'), { type: 'button', textContent: '삭제' }); remove.dataset.metricDelete = record.id;
+    actions.append(edit, remove); item.append(copy, actions); return item;
+  }));
+}
+
+function renderMarketingDailySummary(records) {
+  const list = document.querySelector('#metrics-daily-list');
+  if (!list) return;
+  const daily = new Map();
+  records.forEach((record) => {
+    const row = daily.get(record.date) || { spend: 0, impressions: 0, clicks: 0, conversions: 0, visits: 0, repeatVisits: 0, revenue: 0 };
+    if (record.kind === 'ad') {
+      row.spend += metricNumber(record.spend); row.impressions += metricNumber(record.impressions); row.clicks += metricNumber(record.clicks); row.conversions += metricNumber(record.conversions ?? record.inquiries);
+    } else {
+      if (record.outcome === '방문' || record.outcome === '예약·주문') row.visits += metricNumber(record.count);
+      if (record.outcome === '재방문') row.repeatVisits += metricNumber(record.count);
+      row.revenue += metricNumber(record.revenue);
+    }
+    daily.set(record.date, row);
+  });
+  const rows = [...daily.entries()].sort(([left], [right]) => right.localeCompare(left));
+  if (!rows.length) {
+    list.replaceChildren(Object.assign(document.createElement('tr'), { className: 'metrics-empty-row' }, { innerHTML: '<td colspan="8">입력한 날짜별 성과가 여기에 모입니다.</td>' }));
+    return;
+  }
+  list.replaceChildren(...rows.map(([date, row]) => {
+    const tr = document.createElement('tr');
+    [date.slice(5).replace('-', '/'), row.spend, row.impressions, row.clicks, row.conversions, row.visits, row.repeatVisits, row.revenue].forEach((value, index) => {
+      const cell = document.createElement('td'); cell.textContent = index === 0 ? value : Number(value).toLocaleString('ko-KR'); tr.append(cell);
+    });
+    return tr;
   }));
 }
 
@@ -1314,33 +1348,72 @@ document.querySelector('#log-submit').addEventListener('click', () => addLog());
 logInput.addEventListener('keydown', (event) => { if (event.key === 'Enter') addLog(); });
 
 document.querySelectorAll('.metrics-form input[type="date"]').forEach((input) => { input.value = koreaToday(); });
+function resetMetricForm(form) {
+  form.reset();
+  form.elements.date.value = koreaToday();
+  if (form.elements.count) form.elements.count.value = '1';
+  delete form.dataset.editingId;
+  form.querySelector('[type="submit"]').textContent = form.id === 'ad-metrics-form' ? '광고 성과 저장' : '확정 전환 저장';
+  form.querySelector('[data-metric-cancel]').hidden = true;
+}
+function beginMetricEdit(record) {
+  const form = document.querySelector(record.kind === 'ad' ? '#ad-metrics-form' : '#conversion-metrics-form');
+  if (!form) return;
+  form.elements.date.value = record.date;
+  form.elements.channel.value = record.channel;
+  if (record.kind === 'ad') {
+    form.elements.campaign.value = record.campaign || '';
+    form.elements.spend.value = metricNumber(record.spend) || '';
+    form.elements.impressions.value = metricNumber(record.impressions) || '';
+    form.elements.clicks.value = metricNumber(record.clicks) || '';
+    form.elements.conversions.value = metricNumber(record.conversions ?? record.inquiries) || '';
+    form.elements.conversionDetail.value = record.conversionDetail || '';
+  } else {
+    form.elements.outcome.value = record.outcome;
+    form.elements.count.value = metricNumber(record.count) || 1;
+    form.elements.revenue.value = metricNumber(record.revenue) || '';
+    form.elements.memo.value = record.memo || '';
+  }
+  form.dataset.editingId = record.id;
+  form.querySelector('[type="submit"]').textContent = '수정 저장';
+  form.querySelector('[data-metric-cancel]').hidden = false;
+  form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
 document.querySelector('#ad-metrics-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const form = new FormData(event.currentTarget);
+  const editingId = event.currentTarget.dataset.editingId;
+  const prior = marketingMetrics().find((item) => item.id === editingId);
   const record = {
-    id: crypto.randomUUID(), kind: 'ad', createdAt: new Date().toISOString(), date: String(form.get('date')),
+    id: editingId || crypto.randomUUID(), kind: 'ad', createdAt: prior?.createdAt || new Date().toISOString(), date: String(form.get('date')),
     channel: String(form.get('channel')), campaign: String(form.get('campaign')).trim(),
     spend: metricNumber(form.get('spend')), impressions: metricNumber(form.get('impressions')),
-    clicks: metricNumber(form.get('clicks')), inquiries: metricNumber(form.get('inquiries')),
+    clicks: metricNumber(form.get('clicks')), conversions: metricNumber(form.get('conversions')), conversionDetail: String(form.get('conversionDetail')).trim(),
   };
-  void saveMarketingMetrics([record, ...marketingMetrics()]);
-  event.currentTarget.reset();
-  event.currentTarget.elements.date.value = koreaToday();
+  void saveMarketingMetrics([record, ...marketingMetrics().filter((item) => item.id !== editingId)]);
+  resetMetricForm(event.currentTarget);
 });
 document.querySelector('#conversion-metrics-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const form = new FormData(event.currentTarget);
+  const editingId = event.currentTarget.dataset.editingId;
+  const prior = marketingMetrics().find((item) => item.id === editingId);
   const record = {
-    id: crypto.randomUUID(), kind: 'conversion', createdAt: new Date().toISOString(), date: String(form.get('date')),
+    id: editingId || crypto.randomUUID(), kind: 'conversion', createdAt: prior?.createdAt || new Date().toISOString(), date: String(form.get('date')),
     channel: String(form.get('channel')), outcome: String(form.get('outcome')), count: Math.max(1, metricNumber(form.get('count'))),
     revenue: metricNumber(form.get('revenue')), memo: String(form.get('memo')).trim(),
   };
-  void saveMarketingMetrics([record, ...marketingMetrics()]);
-  event.currentTarget.reset();
-  event.currentTarget.elements.date.value = koreaToday();
-  event.currentTarget.elements.count.value = '1';
+  void saveMarketingMetrics([record, ...marketingMetrics().filter((item) => item.id !== editingId)]);
+  resetMetricForm(event.currentTarget);
 });
+document.querySelectorAll('[data-metric-cancel]').forEach((button) => button.addEventListener('click', () => resetMetricForm(button.closest('form'))));
 document.querySelector('#metrics-history-list').addEventListener('click', (event) => {
+  const edit = event.target.closest('[data-metric-edit]');
+  if (edit) {
+    const record = marketingMetrics().find((item) => item.id === edit.dataset.metricEdit);
+    if (record) beginMetricEdit(record);
+    return;
+  }
   const button = event.target.closest('[data-metric-delete]');
   if (!button) return;
   void saveMarketingMetrics(marketingMetrics().filter((item) => item.id !== button.dataset.metricDelete));

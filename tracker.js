@@ -8,6 +8,7 @@ const SEASON_PROGRESS_STORAGE = 'taekine-season-progress';
 const CUSTOM_SEASON_STORAGE = 'taekine-custom-seasons';
 const SEASON_OVERRIDE_STORAGE = 'taekine-season-overrides';
 const SEASON_SELECTION_STORAGE = 'taekine-season-selection';
+const MARKETING_METRICS_STORAGE = 'taekine-marketing-metrics';
 const SEASON_STAGE_MODULE_URL = 'https://ai.euncoach.com/components/season-dashboard-stages.generated.js';
 const PENDING_VOLUME = '실제 검색 횟수(측정대기)';
 const PENDING_RANK = '-';
@@ -144,6 +145,7 @@ async function loadSyncedSeasonProgress() {
     localStorage.setItem(SEASON_PROGRESS_STORAGE, JSON.stringify(progress));
     void renderSeasonPlanner(annualSeasonTimeline(currentStoreProfile));
     void renderSeasonGuide(annualSeasonTimeline(currentStoreProfile));
+    renderMarketingMetrics();
   } catch {
     // Keep the locally cached checklist available when sync is offline.
   }
@@ -562,6 +564,7 @@ async function loadServerTracker() {
     renderPerformance();
     renderWeeklyReport();
     renderWeeklyAdReport();
+    renderMarketingMetrics();
     setKeywordSyncStatus(keywordSyncEndpoint
       ? '키워드 파일과 동기화됨 · 등록 또는 삭제하면 바로 순위 측정을 요청합니다.'
       : '자동동기화 서버를 연결하면 등록·삭제가 파일에 저장됩니다.');
@@ -755,6 +758,124 @@ function renderActivityLogs() {
   }));
   logCount.textContent = String(todayLogs.length);
   renderPerformance();
+  renderMarketingMetrics();
+}
+
+function marketingMetrics() {
+  const saved = readStoredValue(MARKETING_METRICS_STORAGE, []);
+  return Array.isArray(saved) ? saved.filter((item) => item && typeof item === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(String(item.date || ''))) : [];
+}
+
+function writeMarketingMetrics(records) {
+  localStorage.setItem(MARKETING_METRICS_STORAGE, JSON.stringify(records));
+  renderMarketingMetrics();
+}
+
+function metricNumber(value) {
+  const number = Number(value);
+  return Number.isFinite(number) && number >= 0 ? number : 0;
+}
+
+function metricDateStart(days) {
+  const date = new Date(`${koreaToday()}T12:00:00+09:00`);
+  date.setDate(date.getDate() - days + 1);
+  return koreaDateKey(date);
+}
+
+function koreaDateKey(date) {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(date);
+  const values = Object.fromEntries(parts.filter(({ type }) => type !== 'literal').map(({ type, value }) => [type, value]));
+  return `${values.year}-${values.month}-${values.day}`;
+}
+
+async function saveMarketingMetrics(records) {
+  writeMarketingMetrics(records);
+  const status = document.querySelector('#metrics-save-status');
+  if (status) status.textContent = '이 브라우저에 저장됨';
+}
+
+function marketingSeasonDoneCount() {
+  return Object.values(seasonProgressState()).reduce((total, season) => total + Object.values(season || {})
+    .filter((stage) => stage && !Array.isArray(stage) && stage.completed === true).length, 0);
+}
+
+function renderMarketingMetrics() {
+  const page = document.querySelector('#metrics');
+  if (!page) return;
+  const start = metricDateStart(30);
+  const records = marketingMetrics();
+  const recent = records.filter((item) => item.date >= start && item.date <= koreaToday());
+  const ads = recent.filter((item) => item.kind === 'ad');
+  const conversions = recent.filter((item) => item.kind === 'conversion');
+  const sum = (items, field) => items.reduce((total, item) => total + metricNumber(item[field]), 0);
+  const impressions = sum(ads, 'impressions');
+  const inquiries = sum(ads, 'inquiries');
+  const visits = sum(conversions.filter((item) => item.outcome === '방문' || item.outcome === '예약·주문'), 'count');
+  const repeatVisits = sum(conversions.filter((item) => item.outcome === '재방문'), 'count');
+  const revenue = sum(conversions, 'revenue');
+  const funnel = document.querySelector('#metrics-funnel');
+  const funnelItems = [
+    ['광고 노출', impressions, '입력한 광고'], ['플랫폼 문의', inquiries, '당근·메타'], ['확정 방문', visits, '직접 확인'], ['재방문', repeatVisits, '직접 확인'],
+  ];
+  funnel.replaceChildren(...funnelItems.map(([label, value, note]) => {
+    const item = document.createElement('article');
+    item.append(Object.assign(document.createElement('b'), { textContent: label }), Object.assign(document.createElement('strong'), { textContent: `${value.toLocaleString('ko-KR')}건` }), Object.assign(document.createElement('span'), { textContent: note }));
+    return item;
+  }));
+  const placeRows = placeDailyRows.filter((row) => String(row.collected_date || '') >= start && String(row.collected_date || '') <= koreaToday());
+  const placeSum = (field) => placeRows.reduce((total, row) => total + metricNumber(row[field]), 0);
+  const placeVisits = placeSum('place_visits_daily_delta');
+  const placeBookings = placeSum('reservation_applications_daily_delta');
+  const placeReviews = placeSum('reviews_daily_delta');
+  const placeSummary = document.querySelector('#metrics-place-summary');
+  placeSummary.replaceChildren(...[
+    ['방문', placeVisits], ['예약 신청', placeBookings], ['새 리뷰', placeReviews],
+  ].map(([label, value]) => {
+    const item = document.createElement('article'); item.append(Object.assign(document.createElement('b'), { textContent: label }), Object.assign(document.createElement('strong'), { textContent: `${value.toLocaleString('ko-KR')}건` })); return item;
+  }));
+  document.querySelector('#metrics-place-range').textContent = placeRows.length ? `${start.slice(5).replace('-', '/')} ~ 오늘` : '수집 대기';
+  const activityCount = activityLogs().filter((item) => performanceDateKey(item.recordedAt) >= start).length;
+  const seasonDone = marketingSeasonDoneCount();
+  const analysisHeading = document.querySelector('.metrics-analysis-card h2');
+  const analysis = document.querySelector('#metrics-analysis-copy');
+  const factors = document.querySelector('#metrics-analysis-factors');
+  const spend = sum(ads, 'spend');
+  if (!records.length) {
+    analysisHeading.textContent = '첫 데이터를 입력해 주세요';
+    analysis.textContent = '광고 성과와 확인된 방문을 쌓으면, 광고 집행일의 플레이스 방문·예약·리뷰 변화와 함께 비교합니다.';
+  } else if (!conversions.length) {
+    analysisHeading.textContent = '광고 데이터는 쌓이고 있어요';
+    analysis.textContent = `최근 30일 광고비 ${spend.toLocaleString('ko-KR')}원 · 노출 ${impressions.toLocaleString('ko-KR')}건이에요. 실제 방문·재방문 또는 매출을 기록해야 광고 효율을 판단할 수 있어요.`;
+  } else {
+    const costPerVisit = visits ? Math.round(spend / visits) : null;
+    const averageRevenue = visits ? Math.round(revenue / visits) : null;
+    analysisHeading.textContent = revenue ? '확정 매출까지 연결해 보고 있어요' : '방문 전환을 확인하고 있어요';
+    analysis.textContent = revenue
+      ? `확정 매출 ${revenue.toLocaleString('ko-KR')}원 · 확정 방문 1건당 매출 ${averageRevenue.toLocaleString('ko-KR')}원이에요.${costPerVisit ? ` 광고비 기준 방문 1건당 ${costPerVisit.toLocaleString('ko-KR')}원입니다.` : ''}`
+      : `확정 방문 ${visits.toLocaleString('ko-KR')}건 · 재방문 ${repeatVisits.toLocaleString('ko-KR')}건이에요. 매출을 함께 기록하면 방문당 매출까지 계산합니다.`;
+  }
+  factors.replaceChildren(...[
+    `네이버 플레이스: 같은 기간 방문 ${placeVisits.toLocaleString('ko-KR')}건 · 예약 신청 ${placeBookings.toLocaleString('ko-KR')}건 · 새 리뷰 ${placeReviews.toLocaleString('ko-KR')}건`,
+    `내가 한 일: 최근 30일 ${activityCount}건 기록 · 대목 준비 완료 ${seasonDone}건`,
+    '광고와 플레이스 변화가 함께 움직여도 인과관계로 단정하지 않아요. 같은 캠페인을 2주 이상 기록해 추세를 비교합니다.',
+  ].map((text) => Object.assign(document.createElement('li'), { textContent: text })));
+  const history = document.querySelector('#metrics-history-list');
+  const sorted = [...records].sort((left, right) => `${right.date}${right.createdAt || ''}`.localeCompare(`${left.date}${left.createdAt || ''}`)).slice(0, 12);
+  if (!sorted.length) {
+    history.replaceChildren(Object.assign(document.createElement('li'), { className: 'metrics-empty', textContent: '아직 입력한 광고·확정 전환 기록이 없어요.' }));
+    return;
+  }
+  history.replaceChildren(...sorted.map((record) => {
+    const item = document.createElement('li'); const copy = document.createElement('div'); const title = document.createElement('b'); const detail = document.createElement('span');
+    if (record.kind === 'ad') {
+      title.textContent = `${record.date} · ${record.channel} 광고${record.campaign ? ` · ${record.campaign}` : ''}`;
+      detail.textContent = `광고비 ${metricNumber(record.spend).toLocaleString('ko-KR')}원 · 노출 ${metricNumber(record.impressions).toLocaleString('ko-KR')} · 클릭 ${metricNumber(record.clicks).toLocaleString('ko-KR')} · 문의 ${metricNumber(record.inquiries).toLocaleString('ko-KR')}`;
+    } else {
+      title.textContent = `${record.date} · ${record.channel} · ${record.outcome} ${metricNumber(record.count).toLocaleString('ko-KR')}건`;
+      detail.textContent = `확정 매출 ${metricNumber(record.revenue).toLocaleString('ko-KR')}원${record.memo ? ` · ${record.memo}` : ''}`;
+    }
+    copy.append(title, detail); const remove = Object.assign(document.createElement('button'), { type: 'button', textContent: '삭제' }); remove.dataset.metricDelete = record.id; item.append(copy, remove); return item;
+  }));
 }
 
 function performanceDateParts(value) {
@@ -1192,6 +1313,39 @@ function addLog(value = '', kind = 'note') {
 document.querySelector('#log-submit').addEventListener('click', () => addLog());
 logInput.addEventListener('keydown', (event) => { if (event.key === 'Enter') addLog(); });
 
+document.querySelectorAll('.metrics-form input[type="date"]').forEach((input) => { input.value = koreaToday(); });
+document.querySelector('#ad-metrics-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const form = new FormData(event.currentTarget);
+  const record = {
+    id: crypto.randomUUID(), kind: 'ad', createdAt: new Date().toISOString(), date: String(form.get('date')),
+    channel: String(form.get('channel')), campaign: String(form.get('campaign')).trim(),
+    spend: metricNumber(form.get('spend')), impressions: metricNumber(form.get('impressions')),
+    clicks: metricNumber(form.get('clicks')), inquiries: metricNumber(form.get('inquiries')),
+  };
+  void saveMarketingMetrics([record, ...marketingMetrics()]);
+  event.currentTarget.reset();
+  event.currentTarget.elements.date.value = koreaToday();
+});
+document.querySelector('#conversion-metrics-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const form = new FormData(event.currentTarget);
+  const record = {
+    id: crypto.randomUUID(), kind: 'conversion', createdAt: new Date().toISOString(), date: String(form.get('date')),
+    channel: String(form.get('channel')), outcome: String(form.get('outcome')), count: Math.max(1, metricNumber(form.get('count'))),
+    revenue: metricNumber(form.get('revenue')), memo: String(form.get('memo')).trim(),
+  };
+  void saveMarketingMetrics([record, ...marketingMetrics()]);
+  event.currentTarget.reset();
+  event.currentTarget.elements.date.value = koreaToday();
+  event.currentTarget.elements.count.value = '1';
+});
+document.querySelector('#metrics-history-list').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-metric-delete]');
+  if (!button) return;
+  void saveMarketingMetrics(marketingMetrics().filter((item) => item.id !== button.dataset.metricDelete));
+});
+
 function koreaYmdParts() {
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -1270,6 +1424,7 @@ async function toggleSeasonStage(season, stage) {
   localStorage.setItem(SEASON_PROGRESS_STORAGE, JSON.stringify(all));
   void renderSeasonGuide(annualSeasonTimeline(currentStoreProfile));
   void renderSeasonPlanner(annualSeasonTimeline(currentStoreProfile));
+  renderMarketingMetrics();
   if (!keywordSyncEndpoint) return;
   try {
     const response = await fetch(`${keywordSyncEndpoint}/season-progress`, {
@@ -1801,9 +1956,11 @@ function renderPageRoute() {
   const performanceView = window.location.hash === '#performance';
   const weeklyReportView = window.location.hash === '#weekly';
   const seasonPlannerView = window.location.hash === '#season';
+  const metricsView = window.location.hash === '#metrics';
   document.body.classList.toggle('performance-view', performanceView);
   document.body.classList.toggle('weekly-report-view', weeklyReportView);
   document.body.classList.toggle('season-planner-view', seasonPlannerView);
+  document.body.classList.toggle('metrics-view', metricsView);
   if (performanceView) {
     renderPerformance();
     requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
@@ -1816,11 +1973,16 @@ function renderPageRoute() {
     void renderSeasonPlanner(annualSeasonTimeline(currentStoreProfile));
     requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
   }
+  if (metricsView) {
+    renderMarketingMetrics();
+    requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
+  }
 }
 
 window.addEventListener('hashchange', renderPageRoute);
 renderActivityLogs();
 renderMissionState();
+renderMarketingMetrics();
 
 renderKeywords();
 loadServerTracker();

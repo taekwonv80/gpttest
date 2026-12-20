@@ -813,20 +813,20 @@ function renderMarketingMetrics() {
   const visits = sum(conversions.filter((item) => item.outcome === '방문' || item.outcome === '예약·주문'), 'count');
   const repeatVisits = sum(conversions.filter((item) => item.outcome === '재방문'), 'count');
   const revenue = sum(conversions, 'revenue');
+  const placeRows = placeDailyRows.filter((row) => String(row.collected_date || '') >= start && String(row.collected_date || '') <= koreaToday());
+  const placeSum = (field) => placeRows.reduce((total, row) => total + metricNumber(row[field]), 0);
+  const placeVisits = placeSum('place_visits_daily_delta');
+  const placeBookings = placeSum('reservation_applications_daily_delta');
+  const placeReviews = placeSum('reviews_daily_delta');
   const funnel = document.querySelector('#metrics-funnel');
   const funnelItems = [
-    ['광고 노출', impressions, '입력한 광고'], ['플랫폼 문의', inquiries, '당근·메타'], ['확정 방문', visits, '직접 확인'], ['재방문', repeatVisits, '직접 확인'],
+    ['노출', impressions, '입력한 광고'], ['전환', inquiries + placeBookings, '전화·문의·예약·길찾기'], ['방문', visits, '직접 확인'], ['재방문', repeatVisits, '직접 확인'],
   ];
   funnel.replaceChildren(...funnelItems.map(([label, value, note]) => {
     const item = document.createElement('article');
     item.append(Object.assign(document.createElement('b'), { textContent: label }), Object.assign(document.createElement('strong'), { textContent: `${value.toLocaleString('ko-KR')}건` }), Object.assign(document.createElement('span'), { textContent: note }));
     return item;
   }));
-  const placeRows = placeDailyRows.filter((row) => String(row.collected_date || '') >= start && String(row.collected_date || '') <= koreaToday());
-  const placeSum = (field) => placeRows.reduce((total, row) => total + metricNumber(row[field]), 0);
-  const placeVisits = placeSum('place_visits_daily_delta');
-  const placeBookings = placeSum('reservation_applications_daily_delta');
-  const placeReviews = placeSum('reviews_daily_delta');
   const placeSummary = document.querySelector('#metrics-place-summary');
   placeSummary.replaceChildren(...[
     ['방문', placeVisits], ['예약 신청', placeBookings], ['새 리뷰', placeReviews],

@@ -1,33 +1,33 @@
 {
   "schema_version": 1,
   "source": "naver-searchad-api",
-  "generated_at": "2026-12-20T11:03:11+09:00",
-  "report_date": "2026-12-19",
+  "generated_at": "2026-12-21T11:24:51+09:00",
+  "report_date": "2026-12-20",
   "matched_campaign_count": 26,
   "weeks": [
     {
-      "label": "2026.12.14 — 12.20 · 진행 중",
+      "label": "2026.12.14 — 12.20",
       "since": "2026-12-14",
       "until": "2026-12-20",
-      "observed_until": "2026-12-19",
+      "observed_until": "2026-12-20",
       "campaigns": [
         {
           "name": "플레이스 검색광고",
-          "spend": 18774,
-          "impressions": 6747,
-          "clicks": 116
+          "spend": 26022,
+          "impressions": 8372,
+          "clicks": 157
         },
         {
           "name": "지역소상공인 광고",
-          "spend": 808,
-          "impressions": 1484,
+          "spend": 935,
+          "impressions": 1717,
           "clicks": 9
         },
         {
           "name": "파워링크",
-          "spend": 713,
-          "impressions": 967,
-          "clicks": 7
+          "spend": 801,
+          "impressions": 1166,
+          "clicks": 8
         }
       ],
       "daily": [
@@ -177,25 +177,25 @@
         },
         {
           "date": "2026-12-20",
-          "available": false,
+          "available": true,
           "campaigns": [
             {
               "name": "플레이스 검색광고",
-              "spend": 0,
-              "impressions": 0,
-              "clicks": 0
+              "spend": 7248,
+              "impressions": 1625,
+              "clicks": 41
             },
             {
               "name": "지역소상공인 광고",
-              "spend": 0,
-              "impressions": 0,
+              "spend": 127,
+              "impressions": 233,
               "clicks": 0
             },
             {
               "name": "파워링크",
-              "spend": 0,
-              "impressions": 0,
-              "clicks": 0
+              "spend": 88,
+              "impressions": 199,
+              "clicks": 1
             }
           ]
         }
@@ -987,6 +987,30 @@
     }
   ],
   "days": [
+    {
+      "date": "2026-12-20",
+      "label": "2026.12.20 (일)",
+      "campaigns": [
+        {
+          "name": "플레이스 검색광고",
+          "spend": 7248,
+          "impressions": 1625,
+          "clicks": 41
+        },
+        {
+          "name": "지역소상공인 광고",
+          "spend": 127,
+          "impressions": 233,
+          "clicks": 0
+        },
+        {
+          "name": "파워링크",
+          "spend": 88,
+          "impressions": 199,
+          "clicks": 1
+        }
+      ]
+    },
     {
       "date": "2026-12-19",
       "label": "2026.12.19 (토)",
@@ -5165,25 +5189,25 @@
     }
   ],
   "daily_report": {
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "campaigns": [
       {
         "name": "플레이스 검색광고",
-        "spend": 4690,
-        "impressions": 1677,
-        "clicks": 34
+        "spend": 7248,
+        "impressions": 1625,
+        "clicks": 41
       },
       {
         "name": "지역소상공인 광고",
-        "spend": 125,
-        "impressions": 230,
-        "clicks": 2
+        "spend": 127,
+        "impressions": 233,
+        "clicks": 0
       },
       {
         "name": "파워링크",
-        "spend": 165,
-        "impressions": 237,
-        "clicks": 2
+        "spend": 88,
+        "impressions": 199,
+        "clicks": 1
       }
     ]
   }

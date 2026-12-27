@@ -1,33 +1,33 @@
 {
   "schema_version": 2,
   "source": "naver-searchad-api",
-  "generated_at": "2026-12-26T12:16:55+09:00",
-  "report_date": "2026-12-25",
+  "generated_at": "2026-12-27T11:47:15+09:00",
+  "report_date": "2026-12-26",
   "period": {
-    "since": "2026-09-27",
-    "until": "2026-12-25"
+    "since": "2026-09-28",
+    "until": "2026-12-26"
   },
   "coverage": {
     "keywords": "최근 7일·직전 7일·30일·90일 비교",
     "place_search_terms": "네이버 제공 최근 30일",
-    "powerlink_search_terms": "2026-09-27 ~ 2026-12-25 · 85일 누적"
+    "powerlink_search_terms": "2026-09-28 ~ 2026-12-26 · 85일 누적"
   },
   "decision_windows": {
     "7": {
-      "since": "2026-12-19",
-      "until": "2026-12-25"
+      "since": "2026-12-20",
+      "until": "2026-12-26"
     },
     "previous_7": {
-      "since": "2026-12-12",
-      "until": "2026-12-18"
+      "since": "2026-12-13",
+      "until": "2026-12-19"
     },
     "30": {
-      "since": "2026-11-26",
-      "until": "2026-12-25"
+      "since": "2026-11-27",
+      "until": "2026-12-26"
     },
     "90": {
-      "since": "2026-09-27",
-      "until": "2026-12-25"
+      "since": "2026-09-28",
+      "until": "2026-12-26"
     }
   },
   "adgroup_counts": {
@@ -39,27 +39,27 @@
     {
       "category": "파워링크",
       "value": "시흥능곡맛집",
-      "impressions": 518,
+      "impressions": 521,
       "clicks": 7,
       "spend": 616,
       "windows": {
         "7": {
-          "impressions": 9,
+          "impressions": 12,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 60,
+          "impressions": 52,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 518,
+          "impressions": 521,
           "clicks": 7,
           "spend": 616
         },
         "90": {
-          "impressions": 556,
+          "impressions": 561,
           "clicks": 7,
           "spend": 616
         }
@@ -68,27 +68,27 @@
     {
       "category": "파워링크",
       "value": "시흥능곡역맛집",
-      "impressions": 615,
-      "clicks": 4,
-      "spend": 352,
+      "impressions": 602,
+      "clicks": 3,
+      "spend": 264,
       "windows": {
         "7": {
-          "impressions": 90,
+          "impressions": 94,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 103,
+          "impressions": 99,
           "clicks": 1,
           "spend": 88
         },
         "30": {
-          "impressions": 615,
-          "clicks": 4,
-          "spend": 352
+          "impressions": 602,
+          "clicks": 3,
+          "spend": 264
         },
         "90": {
-          "impressions": 1845,
+          "impressions": 1837,
           "clicks": 11,
           "spend": 933
         }
@@ -97,27 +97,27 @@
     {
       "category": "파워링크",
       "value": "능곡동굴찜",
-      "impressions": 5,
+      "impressions": 7,
       "clicks": 2,
       "spend": 176,
       "windows": {
         "7": {
-          "impressions": 1,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 2,
+          "impressions": 1,
           "clicks": 1,
           "spend": 88
         },
         "30": {
-          "impressions": 5,
+          "impressions": 7,
           "clicks": 2,
           "spend": 176
         },
         "90": {
-          "impressions": 11,
+          "impressions": 13,
           "clicks": 2,
           "spend": 176
         }
@@ -126,12 +126,12 @@
     {
       "category": "파워링크",
       "value": "시흥장현맛집",
-      "impressions": 139,
+      "impressions": 138,
       "clicks": 2,
       "spend": 176,
       "windows": {
         "7": {
-          "impressions": 36,
+          "impressions": 33,
           "clicks": 1,
           "spend": 88
         },
@@ -141,12 +141,12 @@
           "spend": 0
         },
         "30": {
-          "impressions": 139,
+          "impressions": 138,
           "clicks": 2,
           "spend": 176
         },
         "90": {
-          "impressions": 307,
+          "impressions": 310,
           "clicks": 2,
           "spend": 176
         }
@@ -189,14 +189,14 @@
       "spend": 167,
       "windows": {
         "7": {
-          "impressions": 17,
+          "impressions": 22,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 37,
-          "clicks": 1,
-          "spend": 88
+          "impressions": 30,
+          "clicks": 0,
+          "spend": 0
         },
         "30": {
           "impressions": 358,
@@ -204,7 +204,7 @@
           "spend": 167
         },
         "90": {
-          "impressions": 548,
+          "impressions": 551,
           "clicks": 3,
           "spend": 241
         }
@@ -218,12 +218,12 @@
       "spend": 165,
       "windows": {
         "7": {
-          "impressions": 21,
+          "impressions": 22,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 18,
+          "impressions": 17,
           "clicks": 0,
           "spend": 0
         },
@@ -233,7 +233,7 @@
           "spend": 165
         },
         "90": {
-          "impressions": 196,
+          "impressions": 197,
           "clicks": 5,
           "spend": 418
         }
@@ -242,22 +242,22 @@
     {
       "category": "파워링크",
       "value": "능곡동맛집",
-      "impressions": 289,
+      "impressions": 276,
       "clicks": 1,
       "spend": 88,
       "windows": {
         "7": {
-          "impressions": 27,
+          "impressions": 21,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 58,
+          "impressions": 45,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 289,
+          "impressions": 276,
           "clicks": 1,
           "spend": 88
         },
@@ -271,27 +271,27 @@
     {
       "category": "파워링크",
       "value": "시흥굴찜맛집",
-      "impressions": 24,
+      "impressions": 26,
       "clicks": 1,
       "spend": 88,
       "windows": {
         "7": {
-          "impressions": 9,
+          "impressions": 13,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 2,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 24,
+          "impressions": 26,
           "clicks": 1,
           "spend": 88
         },
         "90": {
-          "impressions": 49,
+          "impressions": 53,
           "clicks": 2,
           "spend": 165
         }
@@ -357,64 +357,6 @@
     },
     {
       "category": "파워링크",
-      "value": "시흥능곡동맛집",
-      "impressions": 109,
-      "clicks": 1,
-      "spend": 88,
-      "windows": {
-        "7": {
-          "impressions": 6,
-          "clicks": 0,
-          "spend": 0
-        },
-        "previous_7": {
-          "impressions": 5,
-          "clicks": 0,
-          "spend": 0
-        },
-        "30": {
-          "impressions": 109,
-          "clicks": 1,
-          "spend": 88
-        },
-        "90": {
-          "impressions": 429,
-          "clicks": 2,
-          "spend": 176
-        }
-      }
-    },
-    {
-      "category": "파워링크",
-      "value": "시흥능곡동망년회장소",
-      "impressions": 1,
-      "clicks": 1,
-      "spend": 88,
-      "windows": {
-        "7": {
-          "impressions": 0,
-          "clicks": 0,
-          "spend": 0
-        },
-        "previous_7": {
-          "impressions": 0,
-          "clicks": 0,
-          "spend": 0
-        },
-        "30": {
-          "impressions": 1,
-          "clicks": 1,
-          "spend": 88
-        },
-        "90": {
-          "impressions": 1,
-          "clicks": 1,
-          "spend": 88
-        }
-      }
-    },
-    {
-      "category": "파워링크",
       "value": "시흥능곡동석화찜",
       "impressions": 3,
       "clicks": 1,
@@ -437,35 +379,6 @@
         },
         "90": {
           "impressions": 3,
-          "clicks": 1,
-          "spend": 88
-        }
-      }
-    },
-    {
-      "category": "파워링크",
-      "value": "시흥능곡역점심",
-      "impressions": 15,
-      "clicks": 1,
-      "spend": 88,
-      "windows": {
-        "7": {
-          "impressions": 3,
-          "clicks": 0,
-          "spend": 0
-        },
-        "previous_7": {
-          "impressions": 7,
-          "clicks": 0,
-          "spend": 0
-        },
-        "30": {
-          "impressions": 15,
-          "clicks": 1,
-          "spend": 88
-        },
-        "90": {
-          "impressions": 47,
           "clicks": 1,
           "spend": 88
         }
@@ -508,14 +421,14 @@
       "spend": 88,
       "windows": {
         "7": {
-          "impressions": 8,
-          "clicks": 1,
-          "spend": 88
-        },
-        "previous_7": {
           "impressions": 3,
           "clicks": 0,
           "spend": 0
+        },
+        "previous_7": {
+          "impressions": 8,
+          "clicks": 1,
+          "spend": 88
         },
         "30": {
           "impressions": 19,
@@ -561,7 +474,7 @@
     {
       "category": "파워링크",
       "value": "시흥장현지구맛집",
-      "impressions": 7,
+      "impressions": 6,
       "clicks": 1,
       "spend": 88,
       "windows": {
@@ -576,7 +489,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 7,
+          "impressions": 6,
           "clicks": 1,
           "spend": 88
         },
@@ -624,12 +537,12 @@
       "spend": 88,
       "windows": {
         "7": {
-          "impressions": 2,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
@@ -639,7 +552,7 @@
           "spend": 88
         },
         "90": {
-          "impressions": 19,
+          "impressions": 14,
           "clicks": 1,
           "spend": 88
         }
@@ -687,7 +600,7 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 18,
+          "impressions": 15,
           "clicks": 0,
           "spend": 0
         },
@@ -697,9 +610,9 @@
           "spend": 88
         },
         "90": {
-          "impressions": 211,
-          "clicks": 3,
-          "spend": 237
+          "impressions": 205,
+          "clicks": 2,
+          "spend": 149
         }
       }
     },
@@ -735,7 +648,7 @@
     {
       "category": "파워링크",
       "value": "장곡맛집",
-      "impressions": 63,
+      "impressions": 51,
       "clicks": 1,
       "spend": 88,
       "windows": {
@@ -750,7 +663,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 63,
+          "impressions": 51,
           "clicks": 1,
           "spend": 88
         },
@@ -798,12 +711,12 @@
       "spend": 88,
       "windows": {
         "7": {
-          "impressions": 2,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 1,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
@@ -850,49 +763,20 @@
     },
     {
       "category": "파워링크",
-      "value": "시흥능곡굴찜맛집",
-      "impressions": 1,
-      "clicks": 1,
-      "spend": 77,
-      "windows": {
-        "7": {
-          "impressions": 0,
-          "clicks": 0,
-          "spend": 0
-        },
-        "previous_7": {
-          "impressions": 0,
-          "clicks": 0,
-          "spend": 0
-        },
-        "30": {
-          "impressions": 1,
-          "clicks": 1,
-          "spend": 77
-        },
-        "90": {
-          "impressions": 1,
-          "clicks": 1,
-          "spend": 77
-        }
-      }
-    },
-    {
-      "category": "파워링크",
       "value": "시흥능곡동칼국수맛집",
       "impressions": 1,
       "clicks": 1,
       "spend": 77,
       "windows": {
         "7": {
-          "impressions": 1,
-          "clicks": 1,
-          "spend": 77
-        },
-        "previous_7": {
           "impressions": 0,
           "clicks": 0,
           "spend": 0
+        },
+        "previous_7": {
+          "impressions": 1,
+          "clicks": 1,
+          "spend": 77
         },
         "30": {
           "impressions": 1,
@@ -900,7 +784,7 @@
           "spend": 77
         },
         "90": {
-          "impressions": 10,
+          "impressions": 8,
           "clicks": 1,
           "spend": 77
         }
@@ -909,22 +793,22 @@
     {
       "category": "파워링크",
       "value": "시흥시청근처맛집",
-      "impressions": 65,
+      "impressions": 63,
       "clicks": 1,
       "spend": 77,
       "windows": {
         "7": {
-          "impressions": 11,
+          "impressions": 8,
           "clicks": 1,
           "spend": 77
         },
         "previous_7": {
-          "impressions": 10,
+          "impressions": 12,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 65,
+          "impressions": 63,
           "clicks": 1,
           "spend": 77
         },
@@ -2533,7 +2417,7 @@
     {
       "category": "파워링크",
       "value": "갯골생태공원맛집",
-      "impressions": 3,
+      "impressions": 2,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -2548,7 +2432,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 3,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
@@ -2727,7 +2611,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 6,
+          "impressions": 5,
           "clicks": 0,
           "spend": 0
         }
@@ -2770,12 +2654,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -6332,7 +6216,7 @@
     {
       "category": "파워링크",
       "value": "능곡굴맛집",
-      "impressions": 1,
+      "impressions": 0,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -6347,7 +6231,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
@@ -6569,12 +6453,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -6584,7 +6468,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 3,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         }
@@ -15356,12 +15240,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 3,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -16753,7 +16637,7 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 2,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
@@ -17797,7 +17681,7 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
@@ -26840,12 +26724,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 3,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -30112,7 +29996,7 @@
     {
       "category": "파워링크",
       "value": "능곡동밥집",
-      "impressions": 4,
+      "impressions": 3,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -30127,7 +30011,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 4,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
@@ -34810,27 +34694,27 @@
     {
       "category": "파워링크",
       "value": "능곡동샤브샤브",
-      "impressions": 78,
+      "impressions": 80,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 23,
+          "impressions": 25,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 19,
+          "impressions": 18,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 78,
+          "impressions": 80,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 173,
+          "impressions": 174,
           "clicks": 0,
           "spend": 0
         }
@@ -38087,7 +37971,7 @@
     {
       "category": "파워링크",
       "value": "능곡동술집",
-      "impressions": 20,
+      "impressions": 19,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -38097,17 +37981,17 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 20,
+          "impressions": 19,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 45,
+          "impressions": 41,
           "clicks": 0,
           "spend": 0
         }
@@ -38203,7 +38087,7 @@
     {
       "category": "파워링크",
       "value": "능곡동식당",
-      "impressions": 23,
+      "impressions": 22,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -38218,12 +38102,12 @@
           "spend": 0
         },
         "30": {
-          "impressions": 23,
+          "impressions": 22,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 82,
+          "impressions": 81,
           "clicks": 0,
           "spend": 0
         }
@@ -55429,7 +55313,7 @@
     {
       "category": "파워링크",
       "value": "능곡동칼국수",
-      "impressions": 25,
+      "impressions": 23,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -55439,17 +55323,17 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 3,
+          "impressions": 4,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 25,
+          "impressions": 23,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 103,
+          "impressions": 99,
           "clicks": 0,
           "spend": 0
         }
@@ -55690,27 +55574,27 @@
     {
       "category": "파워링크",
       "value": "능곡동칼국수맛집",
-      "impressions": 15,
+      "impressions": 16,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 4,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 1,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 15,
+          "impressions": 16,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 58,
+          "impressions": 59,
           "clicks": 0,
           "spend": 0
         }
@@ -81181,27 +81065,27 @@
     {
       "category": "파워링크",
       "value": "능곡맛집",
-      "impressions": 82,
+      "impressions": 77,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 13,
+          "impressions": 11,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 8,
+          "impressions": 11,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 82,
+          "impressions": 77,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 122,
+          "impressions": 123,
           "clicks": 2,
           "spend": 176
         }
@@ -81278,7 +81162,7 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 3,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
@@ -86865,7 +86749,7 @@
     {
       "category": "파워링크",
       "value": "능곡샤브샤브",
-      "impressions": 15,
+      "impressions": 14,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -86880,12 +86764,12 @@
           "spend": 0
         },
         "30": {
-          "impressions": 15,
+          "impressions": 14,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 69,
+          "impressions": 66,
           "clicks": 0,
           "spend": 0
         }
@@ -88992,7 +88876,7 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 2,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
@@ -89098,7 +88982,7 @@
     {
       "category": "파워링크",
       "value": "능곡식당",
-      "impressions": 8,
+      "impressions": 5,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -89113,7 +88997,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 8,
+          "impressions": 5,
           "clicks": 0,
           "spend": 0
         },
@@ -128828,12 +128712,12 @@
     {
       "category": "파워링크",
       "value": "능곡전골",
-      "impressions": 1,
+      "impressions": 2,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -128843,12 +128727,12 @@
           "spend": 0
         },
         "30": {
-          "impressions": 1,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 2,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         }
@@ -128973,7 +128857,7 @@
     {
       "category": "파워링크",
       "value": "능곡점심",
-      "impressions": 1,
+      "impressions": 0,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -128988,7 +128872,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
@@ -130684,7 +130568,7 @@
     {
       "category": "파워링크",
       "value": "능곡칼국수",
-      "impressions": 2,
+      "impressions": 1,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -130699,7 +130583,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 2,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -135895,7 +135779,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         }
@@ -141685,7 +141569,7 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
@@ -144348,7 +144232,7 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 2,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
@@ -144363,7 +144247,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 67,
+          "impressions": 66,
           "clicks": 0,
           "spend": 0
         }
@@ -145102,12 +144986,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 3,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 3,
+          "impressions": 4,
           "clicks": 0,
           "spend": 0
         },
@@ -145117,7 +145001,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 144,
+          "impressions": 141,
           "clicks": 4,
           "spend": 344
         }
@@ -145131,7 +145015,7 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 1,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
@@ -145146,7 +145030,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 83,
+          "impressions": 82,
           "clicks": 0,
           "spend": 0
         }
@@ -150723,27 +150607,27 @@
     {
       "category": "파워링크",
       "value": "선부동맛집",
-      "impressions": 24,
+      "impressions": 25,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 4,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 5,
+          "impressions": 7,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 24,
+          "impressions": 25,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 39,
+          "impressions": 40,
           "clicks": 0,
           "spend": 0
         }
@@ -163474,7 +163358,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 29,
+          "impressions": 28,
           "clicks": 0,
           "spend": 0
         }
@@ -172454,7 +172338,7 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 2,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -196369,7 +196253,7 @@
     {
       "category": "파워링크",
       "value": "시흥경찰서주변맛집",
-      "impressions": 4,
+      "impressions": 1,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -196384,7 +196268,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 4,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -210149,12 +210033,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 5,
+          "impressions": 4,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 2,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
@@ -210927,12 +210811,12 @@
     {
       "category": "파워링크",
       "value": "시흥근처가볼만한곳",
-      "impressions": 12,
+      "impressions": 15,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 9,
+          "impressions": 11,
           "clicks": 0,
           "spend": 0
         },
@@ -210942,12 +210826,12 @@
           "spend": 0
         },
         "30": {
-          "impressions": 12,
+          "impressions": 15,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 15,
+          "impressions": 18,
           "clicks": 0,
           "spend": 0
         }
@@ -210995,7 +210879,7 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
@@ -211169,7 +211053,7 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
@@ -215340,12 +215224,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -215416,6 +215300,35 @@
           "impressions": 0,
           "clicks": 0,
           "spend": 0
+        }
+      }
+    },
+    {
+      "category": "파워링크",
+      "value": "시흥능곡굴찜맛집",
+      "impressions": 0,
+      "clicks": 0,
+      "spend": 0,
+      "windows": {
+        "7": {
+          "impressions": 0,
+          "clicks": 0,
+          "spend": 0
+        },
+        "previous_7": {
+          "impressions": 0,
+          "clicks": 0,
+          "spend": 0
+        },
+        "30": {
+          "impressions": 0,
+          "clicks": 0,
+          "spend": 0
+        },
+        "90": {
+          "impressions": 1,
+          "clicks": 1,
+          "spend": 77
         }
       }
     },
@@ -216930,7 +216843,7 @@
     {
       "category": "파워링크",
       "value": "시흥능곡닭칼국수",
-      "impressions": 2,
+      "impressions": 1,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -216945,7 +216858,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 2,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -228326,6 +228239,35 @@
     },
     {
       "category": "파워링크",
+      "value": "시흥능곡동맛집",
+      "impressions": 102,
+      "clicks": 0,
+      "spend": 0,
+      "windows": {
+        "7": {
+          "impressions": 9,
+          "clicks": 0,
+          "spend": 0
+        },
+        "previous_7": {
+          "impressions": 6,
+          "clicks": 0,
+          "spend": 0
+        },
+        "30": {
+          "impressions": 102,
+          "clicks": 0,
+          "spend": 0
+        },
+        "90": {
+          "impressions": 430,
+          "clicks": 2,
+          "spend": 176
+        }
+      }
+    },
+    {
+      "category": "파워링크",
       "value": "시흥능곡동맛집가격",
       "impressions": 0,
       "clicks": 0,
@@ -229428,6 +229370,35 @@
     },
     {
       "category": "파워링크",
+      "value": "시흥능곡동망년회장소",
+      "impressions": 0,
+      "clicks": 0,
+      "spend": 0,
+      "windows": {
+        "7": {
+          "impressions": 0,
+          "clicks": 0,
+          "spend": 0
+        },
+        "previous_7": {
+          "impressions": 0,
+          "clicks": 0,
+          "spend": 0
+        },
+        "30": {
+          "impressions": 0,
+          "clicks": 0,
+          "spend": 0
+        },
+        "90": {
+          "impressions": 1,
+          "clicks": 1,
+          "spend": 88
+        }
+      }
+    },
+    {
+      "category": "파워링크",
       "value": "시흥능곡동망년회장소가격",
       "impressions": 0,
       "clicks": 0,
@@ -229913,7 +229884,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 3,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         }
@@ -233944,7 +233915,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 15,
+          "impressions": 14,
           "clicks": 0,
           "spend": 0
         }
@@ -236032,7 +236003,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 31,
+          "impressions": 30,
           "clicks": 1,
           "spend": 88
         }
@@ -236128,7 +236099,7 @@
     {
       "category": "파워링크",
       "value": "시흥능곡동식당",
-      "impressions": 6,
+      "impressions": 5,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -236138,12 +236109,12 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 6,
+          "impressions": 5,
           "clicks": 0,
           "spend": 0
         },
@@ -236515,7 +236486,7 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
@@ -243731,12 +243702,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 3,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 1,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
@@ -267903,7 +267874,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 22,
+          "impressions": 21,
           "clicks": 0,
           "spend": 0
         }
@@ -267932,7 +267903,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 12,
+          "impressions": 11,
           "clicks": 0,
           "spend": 0
         }
@@ -271943,22 +271914,22 @@
     {
       "category": "파워링크",
       "value": "시흥능곡샤브샤브",
-      "impressions": 115,
+      "impressions": 116,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 39,
+          "impressions": 40,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 20,
+          "impressions": 15,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 115,
+          "impressions": 116,
           "clicks": 0,
           "spend": 0
         },
@@ -272064,12 +272035,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -274060,7 +274031,7 @@
     {
       "category": "파워링크",
       "value": "시흥능곡술집",
-      "impressions": 50,
+      "impressions": 48,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -274070,17 +274041,17 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 5,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 50,
+          "impressions": 48,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 153,
+          "impressions": 152,
           "clicks": 1,
           "spend": 88
         }
@@ -274176,7 +274147,7 @@
     {
       "category": "파워링크",
       "value": "시흥능곡식당",
-      "impressions": 4,
+      "impressions": 3,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -274191,7 +274162,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 4,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
@@ -275921,12 +275892,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 3,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
@@ -277985,7 +277956,7 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
@@ -280450,7 +280421,7 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 4,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
@@ -289488,7 +289459,7 @@
     {
       "category": "파워링크",
       "value": "시흥능곡역맛집추천",
-      "impressions": 16,
+      "impressions": 15,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -289503,7 +289474,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 16,
+          "impressions": 15,
           "clicks": 0,
           "spend": 0
         },
@@ -297352,7 +297323,7 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 3,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
@@ -297367,7 +297338,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 80,
+          "impressions": 78,
           "clicks": 0,
           "spend": 0
         }
@@ -298077,12 +298048,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 2,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
@@ -300624,7 +300595,7 @@
     {
       "category": "파워링크",
       "value": "시흥능곡역술집",
-      "impressions": 34,
+      "impressions": 33,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -300639,7 +300610,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 34,
+          "impressions": 33,
           "clicks": 0,
           "spend": 0
         },
@@ -300745,12 +300716,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 1,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
@@ -300760,7 +300731,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 38,
+          "impressions": 37,
           "clicks": 0,
           "spend": 0
         }
@@ -310860,6 +310831,35 @@
     },
     {
       "category": "파워링크",
+      "value": "시흥능곡역점심",
+      "impressions": 15,
+      "clicks": 0,
+      "spend": 0,
+      "windows": {
+        "7": {
+          "impressions": 4,
+          "clicks": 0,
+          "spend": 0
+        },
+        "previous_7": {
+          "impressions": 7,
+          "clicks": 0,
+          "spend": 0
+        },
+        "30": {
+          "impressions": 15,
+          "clicks": 0,
+          "spend": 0
+        },
+        "90": {
+          "impressions": 47,
+          "clicks": 1,
+          "spend": 88
+        }
+      }
+    },
+    {
+      "category": "파워링크",
       "value": "시흥능곡역점심가격",
       "impressions": 0,
       "clicks": 0,
@@ -317937,12 +317937,12 @@
     {
       "category": "파워링크",
       "value": "시흥능곡역칼국수",
-      "impressions": 9,
+      "impressions": 10,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 2,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
@@ -317952,12 +317952,12 @@
           "spend": 0
         },
         "30": {
-          "impressions": 9,
+          "impressions": 10,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 51,
+          "impressions": 50,
           "clicks": 0,
           "spend": 0
         }
@@ -365178,7 +365178,7 @@
     {
       "category": "파워링크",
       "value": "시흥능곡점심",
-      "impressions": 11,
+      "impressions": 10,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -365188,12 +365188,12 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 4,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 11,
+          "impressions": 10,
           "clicks": 0,
           "spend": 0
         },
@@ -366053,12 +366053,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 2,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -366894,12 +366894,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 14,
+          "impressions": 13,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 8,
+          "impressions": 10,
           "clicks": 0,
           "spend": 0
         },
@@ -366923,12 +366923,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 3,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
@@ -373434,7 +373434,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 51,
+          "impressions": 46,
           "clicks": 0,
           "spend": 0
         }
@@ -373530,7 +373530,7 @@
     {
       "category": "파워링크",
       "value": "시흥닭한마리칼국수",
-      "impressions": 1,
+      "impressions": 0,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -373545,7 +373545,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
@@ -373637,7 +373637,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 94,
+          "impressions": 90,
           "clicks": 0,
           "spend": 0
         }
@@ -384347,27 +384347,27 @@
     {
       "category": "파워링크",
       "value": "시흥모다아울렛맛집",
-      "impressions": 33,
+      "impressions": 34,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 12,
+          "impressions": 7,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 6,
+          "impressions": 12,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 33,
+          "impressions": 34,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 95,
+          "impressions": 96,
           "clicks": 1,
           "spend": 77
         }
@@ -387948,12 +387948,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -399302,7 +399302,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 84,
+          "impressions": 82,
           "clicks": 1,
           "spend": 88
         }
@@ -399311,12 +399311,12 @@
     {
       "category": "파워링크",
       "value": "시흥바지락칼국수",
-      "impressions": 15,
+      "impressions": 17,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 5,
+          "impressions": 7,
           "clicks": 0,
           "spend": 0
         },
@@ -399326,12 +399326,12 @@
           "spend": 0
         },
         "30": {
-          "impressions": 15,
+          "impressions": 17,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 59,
+          "impressions": 61,
           "clicks": 0,
           "spend": 0
         }
@@ -399621,7 +399621,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 49,
+          "impressions": 47,
           "clicks": 0,
           "spend": 0
         }
@@ -404246,12 +404246,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 3,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 8,
+          "impressions": 9,
           "clicks": 0,
           "spend": 0
         },
@@ -404261,7 +404261,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 107,
+          "impressions": 108,
           "clicks": 0,
           "spend": 0
         }
@@ -405024,7 +405024,7 @@
     {
       "category": "파워링크",
       "value": "시흥석화찜",
-      "impressions": 22,
+      "impressions": 21,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -405039,7 +405039,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 22,
+          "impressions": 21,
           "clicks": 0,
           "spend": 0
         },
@@ -407518,12 +407518,12 @@
     {
       "category": "파워링크",
       "value": "시흥술집",
-      "impressions": 14,
+      "impressions": 15,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -407533,12 +407533,12 @@
           "spend": 0
         },
         "30": {
-          "impressions": 14,
+          "impressions": 15,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 18,
+          "impressions": 19,
           "clicks": 0,
           "spend": 0
         }
@@ -410631,7 +410631,7 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
@@ -446818,12 +446818,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -446862,7 +446862,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 15,
+          "impressions": 14,
           "clicks": 1,
           "spend": 88
         }
@@ -446963,12 +446963,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -523857,7 +523857,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 2,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         }
@@ -539729,27 +539729,27 @@
     {
       "category": "파워링크",
       "value": "시흥시청맛집",
-      "impressions": 123,
+      "impressions": 125,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 21,
+          "impressions": 27,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 30,
+          "impressions": 29,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 123,
+          "impressions": 125,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 223,
+          "impressions": 228,
           "clicks": 0,
           "spend": 0
         }
@@ -539816,12 +539816,12 @@
     {
       "category": "파워링크",
       "value": "시흥시청맛집추천",
-      "impressions": 13,
+      "impressions": 15,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 5,
+          "impressions": 7,
           "clicks": 0,
           "spend": 0
         },
@@ -539831,12 +539831,12 @@
           "spend": 0
         },
         "30": {
-          "impressions": 13,
+          "impressions": 15,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 48,
+          "impressions": 50,
           "clicks": 1,
           "spend": 83
         }
@@ -547675,12 +547675,12 @@
     {
       "category": "파워링크",
       "value": "시흥시청샤브샤브",
-      "impressions": 12,
+      "impressions": 14,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 4,
+          "impressions": 6,
           "clicks": 0,
           "spend": 0
         },
@@ -547690,12 +547690,12 @@
           "spend": 0
         },
         "30": {
-          "impressions": 12,
+          "impressions": 14,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 100,
+          "impressions": 102,
           "clicks": 0,
           "spend": 0
         }
@@ -550952,7 +550952,7 @@
     {
       "category": "파워링크",
       "value": "시흥시청술집",
-      "impressions": 4,
+      "impressions": 3,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -550967,12 +550967,12 @@
           "spend": 0
         },
         "30": {
-          "impressions": 4,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 33,
+          "impressions": 32,
           "clicks": 0,
           "spend": 0
         }
@@ -551068,7 +551068,7 @@
     {
       "category": "파워링크",
       "value": "시흥시청식당",
-      "impressions": 8,
+      "impressions": 6,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -551083,7 +551083,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 8,
+          "impressions": 6,
           "clicks": 0,
           "spend": 0
         },
@@ -568149,27 +568149,27 @@
     {
       "category": "파워링크",
       "value": "시흥시청역맛집",
-      "impressions": 55,
+      "impressions": 56,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 12,
+          "impressions": 15,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 9,
+          "impressions": 7,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 55,
+          "impressions": 56,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 264,
+          "impressions": 267,
           "clicks": 1,
           "spend": 88
         }
@@ -579508,7 +579508,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 24,
+          "impressions": 23,
           "clicks": 0,
           "spend": 0
         }
@@ -613070,7 +613070,7 @@
     {
       "category": "파워링크",
       "value": "시흥시청점심",
-      "impressions": 4,
+      "impressions": 3,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -613085,7 +613085,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 4,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
@@ -615555,7 +615555,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 48,
+          "impressions": 47,
           "clicks": 0,
           "spend": 0
         }
@@ -620146,7 +620146,7 @@
     {
       "category": "파워링크",
       "value": "시흥시청칼국수",
-      "impressions": 69,
+      "impressions": 70,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -620156,17 +620156,17 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 20,
+          "impressions": 17,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 69,
+          "impressions": 70,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 366,
+          "impressions": 368,
           "clicks": 0,
           "spend": 0
         }
@@ -620427,7 +620427,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 38,
+          "impressions": 37,
           "clicks": 0,
           "spend": 0
         }
@@ -627048,12 +627048,12 @@
     {
       "category": "파워링크",
       "value": "시흥시청포장",
-      "impressions": 0,
+      "impressions": 1,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -627063,12 +627063,12 @@
           "spend": 0
         },
         "30": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 4,
+          "impressions": 5,
           "clicks": 0,
           "spend": 0
         }
@@ -634907,12 +634907,12 @@
     {
       "category": "파워링크",
       "value": "시흥애견동반술집",
-      "impressions": 1,
+      "impressions": 3,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 0,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
@@ -634922,12 +634922,12 @@
           "spend": 0
         },
         "30": {
-          "impressions": 1,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 4,
+          "impressions": 6,
           "clicks": 0,
           "spend": 0
         }
@@ -650973,7 +650973,7 @@
     {
       "category": "파워링크",
       "value": "시흥장곡동굴",
-      "impressions": 1,
+      "impressions": 0,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -650988,7 +650988,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
@@ -652481,7 +652481,7 @@
     {
       "category": "파워링크",
       "value": "시흥장곡동맛집",
-      "impressions": 68,
+      "impressions": 59,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -652496,7 +652496,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 68,
+          "impressions": 59,
           "clicks": 0,
           "spend": 0
         },
@@ -654018,7 +654018,7 @@
     {
       "category": "파워링크",
       "value": "시흥장곡동샤브샤브",
-      "impressions": 4,
+      "impressions": 3,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -654033,7 +654033,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 4,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
@@ -654168,12 +654168,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 2,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
@@ -658634,12 +658634,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -667706,7 +667706,7 @@
     {
       "category": "파워링크",
       "value": "시흥장곡맛집",
-      "impressions": 2,
+      "impressions": 0,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -667721,7 +667721,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 2,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
@@ -732028,27 +732028,27 @@
     {
       "category": "파워링크",
       "value": "시흥장현동맛집",
-      "impressions": 74,
+      "impressions": 72,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 2,
+          "impressions": 5,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 3,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 74,
+          "impressions": 72,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 176,
+          "impressions": 179,
           "clicks": 0,
           "spend": 0
         }
@@ -735673,7 +735673,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 8,
+          "impressions": 7,
           "clicks": 0,
           "spend": 0
         }
@@ -741047,7 +741047,7 @@
     {
       "category": "파워링크",
       "value": "시흥장현동점심",
-      "impressions": 1,
+      "impressions": 0,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -741062,7 +741062,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
@@ -799975,12 +799975,12 @@
     {
       "category": "파워링크",
       "value": "시흥장현바지락칼국수",
-      "impressions": 0,
+      "impressions": 2,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 0,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
@@ -799990,12 +799990,12 @@
           "spend": 0
         },
         "30": {
-          "impressions": 0,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 1,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         }
@@ -806215,12 +806215,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 2,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
@@ -806230,7 +806230,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 20,
+          "impressions": 19,
           "clicks": 0,
           "spend": 0
         }
@@ -806326,7 +806326,7 @@
     {
       "category": "파워링크",
       "value": "시흥장현식당",
-      "impressions": 2,
+      "impressions": 1,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -806341,7 +806341,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 2,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -829961,7 +829961,7 @@
     {
       "category": "파워링크",
       "value": "시흥장현지구",
-      "impressions": 10,
+      "impressions": 9,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -829976,12 +829976,12 @@
           "spend": 0
         },
         "30": {
-          "impressions": 10,
+          "impressions": 9,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 37,
+          "impressions": 36,
           "clicks": 0,
           "spend": 0
         }
@@ -848376,12 +848376,12 @@
     {
       "category": "파워링크",
       "value": "시흥장현칼국수",
-      "impressions": 4,
+      "impressions": 5,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 2,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
@@ -848391,12 +848391,12 @@
           "spend": 0
         },
         "30": {
-          "impressions": 4,
+          "impressions": 5,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 28,
+          "impressions": 29,
           "clicks": 0,
           "spend": 0
         }
@@ -854631,7 +854631,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 15,
+          "impressions": 14,
           "clicks": 0,
           "spend": 0
         }
@@ -855428,12 +855428,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 2,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 1,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
@@ -856293,12 +856293,12 @@
     {
       "category": "파워링크",
       "value": "시흥조개전골",
-      "impressions": 2,
+      "impressions": 3,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -856308,7 +856308,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 2,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
@@ -862625,7 +862625,7 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 2,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
@@ -862896,7 +862896,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 43,
+          "impressions": 41,
           "clicks": 0,
           "spend": 0
         }
@@ -885182,12 +885182,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 49,
+          "impressions": 45,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 50,
+          "impressions": 48,
           "clicks": 0,
           "spend": 0
         },
@@ -885197,7 +885197,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 611,
+          "impressions": 610,
           "clicks": 3,
           "spend": 242
         }
@@ -896584,7 +896584,7 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 7,
+          "impressions": 4,
           "clicks": 0,
           "spend": 0
         },
@@ -896594,7 +896594,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 62,
+          "impressions": 59,
           "clicks": 0,
           "spend": 0
         }
@@ -913771,12 +913771,12 @@
     {
       "category": "파워링크",
       "value": "시흥플랑드르칼국수",
-      "impressions": 1,
+      "impressions": 2,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -913786,7 +913786,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 1,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
@@ -923167,7 +923167,7 @@
     {
       "category": "파워링크",
       "value": "신현역맛집",
-      "impressions": 10,
+      "impressions": 9,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -923177,17 +923177,17 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 10,
+          "impressions": 9,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 51,
+          "impressions": 49,
           "clicks": 0,
           "spend": 0
         }
@@ -937063,12 +937063,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 3,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -960959,12 +960959,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -961215,7 +961215,7 @@
     {
       "category": "파워링크",
       "value": "장곡동식당",
-      "impressions": 6,
+      "impressions": 3,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -961230,7 +961230,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 6,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
@@ -963888,12 +963888,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -971423,7 +971423,7 @@
     {
       "category": "파워링크",
       "value": "장곡동점심맛집",
-      "impressions": 7,
+      "impressions": 6,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -971438,7 +971438,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 7,
+          "impressions": 6,
           "clicks": 0,
           "spend": 0
         },
@@ -978461,7 +978461,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 107,
+          "impressions": 105,
           "clicks": 1,
           "spend": 88
         }
@@ -978702,7 +978702,7 @@
     {
       "category": "파워링크",
       "value": "장곡동칼국수맛집",
-      "impressions": 1,
+      "impressions": 0,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -978717,7 +978717,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
@@ -1024609,7 +1024609,7 @@
     {
       "category": "파워링크",
       "value": "장현가족모임",
-      "impressions": 2,
+      "impressions": 1,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -1024624,7 +1024624,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 2,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -1049873,12 +1049873,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 5,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
@@ -1050569,12 +1050569,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 7,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 0,
+          "impressions": 6,
           "clicks": 0,
           "spend": 0
         },
@@ -1063382,27 +1063382,27 @@
     {
       "category": "파워링크",
       "value": "장현동맛집",
-      "impressions": 173,
+      "impressions": 164,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 18,
+          "impressions": 12,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 25,
+          "impressions": 29,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 173,
+          "impressions": 164,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 310,
+          "impressions": 311,
           "clicks": 1,
           "spend": 88
         }
@@ -1066746,27 +1066746,27 @@
     {
       "category": "파워링크",
       "value": "장현동밥집",
-      "impressions": 11,
+      "impressions": 12,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 2,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 4,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 11,
+          "impressions": 12,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 30,
+          "impressions": 31,
           "clicks": 0,
           "spend": 0
         }
@@ -1071507,12 +1071507,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 4,
+          "impressions": 5,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 3,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -1071522,7 +1071522,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 86,
+          "impressions": 85,
           "clicks": 0,
           "spend": 0
         }
@@ -1074779,27 +1074779,27 @@
     {
       "category": "파워링크",
       "value": "장현동술집",
-      "impressions": 21,
+      "impressions": 20,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 2,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 3,
+          "impressions": 4,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 21,
+          "impressions": 20,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 87,
+          "impressions": 84,
           "clicks": 0,
           "spend": 0
         }
@@ -1074915,7 +1074915,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 125,
+          "impressions": 126,
           "clicks": 0,
           "spend": 0
         }
@@ -1087742,7 +1087742,7 @@
     {
       "category": "파워링크",
       "value": "장현동주변맛집",
-      "impressions": 1,
+      "impressions": 0,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -1087757,7 +1087757,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
@@ -1092363,7 +1092363,7 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 6,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
@@ -1092624,7 +1092624,7 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 2,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -1118163,7 +1118163,7 @@
     {
       "category": "파워링크",
       "value": "장현맛집",
-      "impressions": 113,
+      "impressions": 116,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -1118178,12 +1118178,12 @@
           "spend": 0
         },
         "30": {
-          "impressions": 113,
+          "impressions": 116,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 334,
+          "impressions": 335,
           "clicks": 1,
           "spend": 83
         }
@@ -1119787,7 +1119787,7 @@
     {
       "category": "파워링크",
       "value": "장현밥집",
-      "impressions": 5,
+      "impressions": 6,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -1119797,17 +1119797,17 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 1,
+          "impressions": 2,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 5,
+          "impressions": 6,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 11,
+          "impressions": 12,
           "clicks": 0,
           "spend": 0
         }
@@ -1123847,7 +1123847,7 @@
     {
       "category": "파워링크",
       "value": "장현샤브샤브",
-      "impressions": 6,
+      "impressions": 7,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -1123862,12 +1123862,12 @@
           "spend": 0
         },
         "30": {
-          "impressions": 6,
+          "impressions": 7,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 29,
+          "impressions": 30,
           "clicks": 0,
           "spend": 0
         }
@@ -1150353,12 +1150353,12 @@
     {
       "category": "파워링크",
       "value": "장현지구가볼만한곳",
-      "impressions": 0,
+      "impressions": 1,
       "clicks": 0,
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
@@ -1150368,12 +1150368,12 @@
           "spend": 0
         },
         "30": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "spend": 0
         }
@@ -1164534,7 +1164534,7 @@
     {
       "category": "파워링크",
       "value": "장현지구맛집",
-      "impressions": 42,
+      "impressions": 41,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -1164544,17 +1164544,17 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 3,
+          "impressions": 5,
           "clicks": 0,
           "spend": 0
         },
         "30": {
-          "impressions": 42,
+          "impressions": 41,
           "clicks": 0,
           "spend": 0
         },
         "90": {
-          "impressions": 170,
+          "impressions": 167,
           "clicks": 1,
           "spend": 55
         }
@@ -1209900,7 +1209900,7 @@
           "spend": 0
         },
         "previous_7": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "spend": 0
         },
@@ -1236053,12 +1236053,12 @@
       "spend": 0,
       "windows": {
         "7": {
-          "impressions": 17,
+          "impressions": 12,
           "clicks": 0,
           "spend": 0
         },
         "previous_7": {
-          "impressions": 13,
+          "impressions": 17,
           "clicks": 0,
           "spend": 0
         },
@@ -1236068,7 +1236068,7 @@
           "spend": 0
         },
         "90": {
-          "impressions": 157,
+          "impressions": 151,
           "clicks": 0,
           "spend": 0
         }
@@ -1247474,7 +1247474,7 @@
     {
       "category": "파워링크",
       "value": "플랑드르식당",
-      "impressions": 4,
+      "impressions": 3,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -1247489,7 +1247489,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 4,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
@@ -1264671,7 +1264671,7 @@
     {
       "category": "파워링크",
       "value": "플랑드르칼국수",
-      "impressions": 4,
+      "impressions": 3,
       "clicks": 0,
       "spend": 0,
       "windows": {
@@ -1264686,7 +1264686,7 @@
           "spend": 0
         },
         "30": {
-          "impressions": 4,
+          "impressions": 3,
           "clicks": 0,
           "spend": 0
         },
@@ -1274156,68 +1274156,68 @@
     {
       "category": "플레이스 검색광고",
       "value": "음식점",
-      "impressions": 4748,
-      "clicks": 123,
-      "spend": 28586,
+      "impressions": 4835,
+      "clicks": 128,
+      "spend": 29649,
       "windows": {
         "30": {
-          "impressions": 4748,
-          "clicks": 123,
-          "spend": 28586
+          "impressions": 4835,
+          "clicks": 128,
+          "spend": 29649
         }
       }
     },
     {
       "category": "플레이스 검색광고",
       "value": "맛집",
-      "impressions": 1957,
-      "clicks": 40,
-      "spend": 11655,
+      "impressions": 1972,
+      "clicks": 41,
+      "spend": 11959,
       "windows": {
         "30": {
-          "impressions": 1957,
-          "clicks": 40,
-          "spend": 11655
+          "impressions": 1972,
+          "clicks": 41,
+          "spend": 11959
         }
       }
     },
     {
       "category": "플레이스 검색광고",
       "value": "샤브샤브",
-      "impressions": 1287,
-      "clicks": 45,
-      "spend": 7684,
+      "impressions": 1343,
+      "clicks": 52,
+      "spend": 8606,
       "windows": {
         "30": {
-          "impressions": 1287,
-          "clicks": 45,
-          "spend": 7684
+          "impressions": 1343,
+          "clicks": 52,
+          "spend": 8606
         }
       }
     },
     {
       "category": "플레이스 검색광고",
       "value": "굴찜",
-      "impressions": 234,
-      "clicks": 44,
-      "spend": 7620,
+      "impressions": 237,
+      "clicks": 45,
+      "spend": 7697,
       "windows": {
         "30": {
-          "impressions": 234,
-          "clicks": 44,
-          "spend": 7620
+          "impressions": 237,
+          "clicks": 45,
+          "spend": 7697
         }
       }
     },
     {
       "category": "플레이스 검색광고",
       "value": "시흥능곡역맛집",
-      "impressions": 849,
+      "impressions": 839,
       "clicks": 25,
       "spend": 6524,
       "windows": {
         "30": {
-          "impressions": 849,
+          "impressions": 839,
           "clicks": 25,
           "spend": 6524
         }
@@ -1274226,70 +1274226,84 @@
     {
       "category": "플레이스 검색광고",
       "value": "근처맛집",
-      "impressions": 875,
-      "clicks": 22,
-      "spend": 5962,
+      "impressions": 901,
+      "clicks": 23,
+      "spend": 6259,
       "windows": {
         "30": {
-          "impressions": 875,
-          "clicks": 22,
-          "spend": 5962
+          "impressions": 901,
+          "clicks": 23,
+          "spend": 6259
         }
       }
     },
     {
       "category": "플레이스 검색광고",
       "value": "조개구이",
-      "impressions": 233,
-      "clicks": 38,
-      "spend": 5813,
+      "impressions": 252,
+      "clicks": 40,
+      "spend": 5967,
       "windows": {
         "30": {
-          "impressions": 233,
-          "clicks": 38,
-          "spend": 5813
+          "impressions": 252,
+          "clicks": 40,
+          "spend": 5967
         }
       }
     },
     {
       "category": "플레이스 검색광고",
       "value": "시흥굴찜",
-      "impressions": 72,
-      "clicks": 17,
-      "spend": 3517,
+      "impressions": 77,
+      "clicks": 18,
+      "spend": 3847,
       "windows": {
         "30": {
-          "impressions": 72,
-          "clicks": 17,
-          "spend": 3517
+          "impressions": 77,
+          "clicks": 18,
+          "spend": 3847
         }
       }
     },
     {
       "category": "플레이스 검색광고",
       "value": "식당",
-      "impressions": 1052,
-      "clicks": 12,
-      "spend": 2924,
+      "impressions": 1061,
+      "clicks": 13,
+      "spend": 3001,
       "windows": {
         "30": {
-          "impressions": 1052,
-          "clicks": 12,
-          "spend": 2924
+          "impressions": 1061,
+          "clicks": 13,
+          "spend": 3001
         }
       }
     },
     {
       "category": "플레이스 검색광고",
       "value": "석화찜",
-      "impressions": 85,
-      "clicks": 15,
-      "spend": 2741,
+      "impressions": 88,
+      "clicks": 16,
+      "spend": 2804,
       "windows": {
         "30": {
-          "impressions": 85,
-          "clicks": 15,
-          "spend": 2741
+          "impressions": 88,
+          "clicks": 16,
+          "spend": 2804
+        }
+      }
+    },
+    {
+      "category": "플레이스 검색광고",
+      "value": "조개찜",
+      "impressions": 98,
+      "clicks": 25,
+      "spend": 2645,
+      "windows": {
+        "30": {
+          "impressions": 98,
+          "clicks": 25,
+          "spend": 2645
         }
       }
     },
@@ -1274309,85 +1274323,57 @@
     },
     {
       "category": "플레이스 검색광고",
-      "value": "조개찜",
-      "impressions": 95,
-      "clicks": 24,
-      "spend": 2381,
-      "windows": {
-        "30": {
-          "impressions": 95,
-          "clicks": 24,
-          "spend": 2381
-        }
-      }
-    },
-    {
-      "category": "플레이스 검색광고",
-      "value": "장현동맛집",
-      "impressions": 634,
-      "clicks": 18,
-      "spend": 2342,
-      "windows": {
-        "30": {
-          "impressions": 634,
-          "clicks": 18,
-          "spend": 2342
-        }
-      }
-    },
-    {
-      "category": "플레이스 검색광고",
       "value": "술집",
-      "impressions": 350,
-      "clicks": 11,
-      "spend": 2265,
+      "impressions": 369,
+      "clicks": 12,
+      "spend": 2349,
       "windows": {
         "30": {
-          "impressions": 350,
-          "clicks": 11,
-          "spend": 2265
+          "impressions": 369,
+          "clicks": 12,
+          "spend": 2349
         }
       }
     },
     {
       "category": "플레이스 검색광고",
       "value": "칼국수",
-      "impressions": 1081,
-      "clicks": 18,
-      "spend": 1923,
+      "impressions": 1133,
+      "clicks": 21,
+      "spend": 2292,
       "windows": {
         "30": {
-          "impressions": 1081,
-          "clicks": 18,
-          "spend": 1923
+          "impressions": 1133,
+          "clicks": 21,
+          "spend": 2292
+        }
+      }
+    },
+    {
+      "category": "플레이스 검색광고",
+      "value": "장현동맛집",
+      "impressions": 672,
+      "clicks": 17,
+      "spend": 2252,
+      "windows": {
+        "30": {
+          "impressions": 672,
+          "clicks": 17,
+          "spend": 2252
         }
       }
     },
     {
       "category": "플레이스 검색광고",
       "value": "무한리필",
-      "impressions": 293,
-      "clicks": 13,
-      "spend": 1834,
+      "impressions": 290,
+      "clicks": 14,
+      "spend": 1911,
       "windows": {
         "30": {
-          "impressions": 293,
-          "clicks": 13,
-          "spend": 1834
-        }
-      }
-    },
-    {
-      "category": "플레이스 검색광고",
-      "value": "해물탕",
-      "impressions": 84,
-      "clicks": 11,
-      "spend": 1641,
-      "windows": {
-        "30": {
-          "impressions": 84,
-          "clicks": 11,
-          "spend": 1641
+          "impressions": 290,
+          "clicks": 14,
+          "spend": 1911
         }
       }
     },
@@ -1274407,13 +1274393,41 @@
     },
     {
       "category": "플레이스 검색광고",
-      "value": "굴",
+      "value": "해물탕",
+      "impressions": 87,
+      "clicks": 10,
+      "spend": 1552,
+      "windows": {
+        "30": {
+          "impressions": 87,
+          "clicks": 10,
+          "spend": 1552
+        }
+      }
+    },
+    {
+      "category": "플레이스 검색광고",
+      "value": "바지락칼국수",
       "impressions": 139,
+      "clicks": 15,
+      "spend": 1529,
+      "windows": {
+        "30": {
+          "impressions": 139,
+          "clicks": 15,
+          "spend": 1529
+        }
+      }
+    },
+    {
+      "category": "플레이스 검색광고",
+      "value": "굴",
+      "impressions": 128,
       "clicks": 14,
       "spend": 1445,
       "windows": {
         "30": {
-          "impressions": 139,
+          "impressions": 128,
           "clicks": 14,
           "spend": 1445
         }
@@ -1274421,27 +1274435,55 @@
     },
     {
       "category": "플레이스 검색광고",
-      "value": "바지락칼국수",
-      "impressions": 140,
-      "clicks": 15,
-      "spend": 1409,
+      "value": "시흥조개찜",
+      "impressions": 15,
+      "clicks": 4,
+      "spend": 1190,
       "windows": {
         "30": {
-          "impressions": 140,
-          "clicks": 15,
-          "spend": 1409
+          "impressions": 15,
+          "clicks": 4,
+          "spend": 1190
+        }
+      }
+    },
+    {
+      "category": "플레이스 검색광고",
+      "value": "전골",
+      "impressions": 54,
+      "clicks": 4,
+      "spend": 1186,
+      "windows": {
+        "30": {
+          "impressions": 54,
+          "clicks": 4,
+          "spend": 1186
+        }
+      }
+    },
+    {
+      "category": "플레이스 검색광고",
+      "value": "조개전골",
+      "impressions": 36,
+      "clicks": 10,
+      "spend": 1145,
+      "windows": {
+        "30": {
+          "impressions": 36,
+          "clicks": 10,
+          "spend": 1145
         }
       }
     },
     {
       "category": "플레이스 검색광고",
       "value": "주변맛집",
-      "impressions": 209,
+      "impressions": 205,
       "clicks": 3,
       "spend": 952,
       "windows": {
         "30": {
-          "impressions": 209,
+          "impressions": 205,
           "clicks": 3,
           "spend": 952
         }
@@ -1274450,12 +1274492,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "시흥장현맛집",
-      "impressions": 226,
+      "impressions": 223,
       "clicks": 4,
       "spend": 951,
       "windows": {
         "30": {
-          "impressions": 226,
+          "impressions": 223,
           "clicks": 4,
           "spend": 951
         }
@@ -1274464,12 +1274506,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "시흥시청맛집",
-      "impressions": 300,
+      "impressions": 291,
       "clicks": 3,
       "spend": 925,
       "windows": {
         "30": {
-          "impressions": 300,
+          "impressions": 291,
           "clicks": 3,
           "spend": 925
         }
@@ -1274477,41 +1274519,13 @@
     },
     {
       "category": "플레이스 검색광고",
-      "value": "시흥조개찜",
-      "impressions": 14,
-      "clicks": 3,
-      "spend": 905,
-      "windows": {
-        "30": {
-          "impressions": 14,
-          "clicks": 3,
-          "spend": 905
-        }
-      }
-    },
-    {
-      "category": "플레이스 검색광고",
-      "value": "조개전골",
-      "impressions": 34,
-      "clicks": 9,
-      "spend": 901,
-      "windows": {
-        "30": {
-          "impressions": 34,
-          "clicks": 9,
-          "spend": 901
-        }
-      }
-    },
-    {
-      "category": "플레이스 검색광고",
       "value": "해물찜",
-      "impressions": 146,
+      "impressions": 162,
       "clicks": 6,
       "spend": 901,
       "windows": {
         "30": {
-          "impressions": 146,
+          "impressions": 162,
           "clicks": 6,
           "spend": 901
         }
@@ -1274519,27 +1274533,27 @@
     },
     {
       "category": "플레이스 검색광고",
-      "value": "전골",
-      "impressions": 49,
-      "clicks": 3,
-      "spend": 856,
+      "value": "시흥굴찜맛집",
+      "impressions": 24,
+      "clicks": 4,
+      "spend": 883,
       "windows": {
         "30": {
-          "impressions": 49,
-          "clicks": 3,
-          "spend": 856
+          "impressions": 24,
+          "clicks": 4,
+          "spend": 883
         }
       }
     },
     {
       "category": "플레이스 검색광고",
       "value": "시흥장현동맛집",
-      "impressions": 222,
+      "impressions": 226,
       "clicks": 6,
       "spend": 843,
       "windows": {
         "30": {
-          "impressions": 222,
+          "impressions": 226,
           "clicks": 6,
           "spend": 843
         }
@@ -1274548,12 +1274562,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "시흥해물찜",
-      "impressions": 20,
+      "impressions": 21,
       "clicks": 5,
       "spend": 843,
       "windows": {
         "30": {
-          "impressions": 20,
+          "impressions": 21,
           "clicks": 5,
           "spend": 843
         }
@@ -1274574,47 +1274588,19 @@
       }
     },
     {
-      "category": "플레이스 검색광고",
-      "value": "샤브",
-      "impressions": 120,
-      "clicks": 5,
-      "spend": 778,
-      "windows": {
-        "30": {
-          "impressions": 120,
-          "clicks": 5,
-          "spend": 778
-        }
-      }
-    },
-    {
-      "category": "플레이스 검색광고",
-      "value": "근처식당",
-      "impressions": 368,
-      "clicks": 3,
-      "spend": 693,
-      "windows": {
-        "30": {
-          "impressions": 368,
-          "clicks": 3,
-          "spend": 693
-        }
-      }
-    },
-    {
       "category": "파워링크",
       "value": "택이네조개전골",
-      "impressions": 115,
-      "clicks": 6,
-      "spend": 645,
+      "impressions": 146,
+      "clicks": 7,
+      "spend": 788,
       "match_types": [
         "확장"
       ],
       "windows": {
         "7": {
-          "impressions": 77,
-          "clicks": 3,
-          "spend": 361
+          "impressions": 108,
+          "clicks": 4,
+          "spend": 504
         },
         "previous_7": {
           "impressions": 38,
@@ -1274622,14 +1274608,84 @@
           "spend": 284
         },
         "30": {
-          "impressions": 115,
-          "clicks": 6,
-          "spend": 645
+          "impressions": 146,
+          "clicks": 7,
+          "spend": 788
         },
         "90": {
-          "impressions": 314,
+          "impressions": 303,
           "clicks": 14,
-          "spend": 1770
+          "spend": 1750
+        }
+      }
+    },
+    {
+      "category": "플레이스 검색광고",
+      "value": "해물칼국수",
+      "impressions": 84,
+      "clicks": 3,
+      "spend": 785,
+      "windows": {
+        "30": {
+          "impressions": 84,
+          "clicks": 3,
+          "spend": 785
+        }
+      }
+    },
+    {
+      "category": "플레이스 검색광고",
+      "value": "샤브",
+      "impressions": 125,
+      "clicks": 5,
+      "spend": 778,
+      "windows": {
+        "30": {
+          "impressions": 125,
+          "clicks": 5,
+          "spend": 778
+        }
+      }
+    },
+    {
+      "category": "플레이스 검색광고",
+      "value": "조개",
+      "impressions": 64,
+      "clicks": 9,
+      "spend": 693,
+      "windows": {
+        "30": {
+          "impressions": 64,
+          "clicks": 9,
+          "spend": 693
+        }
+      }
+    },
+    {
+      "category": "플레이스 검색광고",
+      "value": "근처식당",
+      "impressions": 381,
+      "clicks": 3,
+      "spend": 693,
+      "windows": {
+        "30": {
+          "impressions": 381,
+          "clicks": 3,
+          "spend": 693
+        }
+      }
+    },
+    {
+      "category": "플레이스 검색광고",
+      "value": "시흥시해물찜",
+      "impressions": 4,
+      "clicks": 3,
+      "spend": 622,
+      "windows": {
+        "30": {
+          "impressions": 4,
+          "clicks": 3,
+          "spend": 622
         }
       }
     },
@@ -1274658,12 +1274714,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "시흥능곡역음식점",
-      "impressions": 24,
+      "impressions": 25,
       "clicks": 2,
       "spend": 593,
       "windows": {
         "30": {
-          "impressions": 24,
+          "impressions": 25,
           "clicks": 2,
           "spend": 593
         }
@@ -1274672,12 +1274728,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "해물",
-      "impressions": 25,
+      "impressions": 26,
       "clicks": 3,
       "spend": 591,
       "windows": {
         "30": {
-          "impressions": 25,
+          "impressions": 26,
           "clicks": 3,
           "spend": 591
         }
@@ -1274708,28 +1274764,14 @@
     {
       "category": "플레이스 검색광고",
       "value": "밥집",
-      "impressions": 245,
+      "impressions": 253,
       "clicks": 2,
       "spend": 566,
       "windows": {
         "30": {
-          "impressions": 245,
+          "impressions": 253,
           "clicks": 2,
           "spend": 566
-        }
-      }
-    },
-    {
-      "category": "플레이스 검색광고",
-      "value": "시흥굴찜맛집",
-      "impressions": 20,
-      "clicks": 3,
-      "spend": 553,
-      "windows": {
-        "30": {
-          "impressions": 20,
-          "clicks": 3,
-          "spend": 553
         }
       }
     },
@@ -1274742,20 +1274784,6 @@
       "windows": {
         "30": {
           "impressions": 22,
-          "clicks": 7,
-          "spend": 539
-        }
-      }
-    },
-    {
-      "category": "플레이스 검색광고",
-      "value": "조개",
-      "impressions": 51,
-      "clicks": 7,
-      "spend": 539,
-      "windows": {
-        "30": {
-          "impressions": 51,
           "clicks": 7,
           "spend": 539
         }
@@ -1274778,28 +1274806,14 @@
     {
       "category": "플레이스 검색광고",
       "value": "플랑드르맛집",
-      "impressions": 91,
+      "impressions": 100,
       "clicks": 3,
       "spend": 511,
       "windows": {
         "30": {
-          "impressions": 91,
+          "impressions": 100,
           "clicks": 3,
           "spend": 511
-        }
-      }
-    },
-    {
-      "category": "플레이스 검색광고",
-      "value": "시흥시해물찜",
-      "impressions": 2,
-      "clicks": 2,
-      "spend": 499,
-      "windows": {
-        "30": {
-          "impressions": 2,
-          "clicks": 2,
-          "spend": 499
         }
       }
     },
@@ -1274832,52 +1274846,30 @@
       }
     },
     {
-      "category": "파워링크",
-      "value": "조개전골",
-      "impressions": 8,
-      "clicks": 3,
-      "spend": 462,
-      "match_types": [
-        "확장"
-      ],
-      "windows": {
-        "30": {
-          "impressions": 8,
-          "clicks": 3,
-          "spend": 462
-        },
-        "90": {
-          "impressions": 8,
-          "clicks": 3,
-          "spend": 462
-        }
-      }
-    },
-    {
-      "category": "플레이스 검색광고",
-      "value": "해물칼국수",
-      "impressions": 81,
-      "clicks": 2,
-      "spend": 455,
-      "windows": {
-        "30": {
-          "impressions": 81,
-          "clicks": 2,
-          "spend": 455
-        }
-      }
-    },
-    {
       "category": "플레이스 검색광고",
       "value": "닭한마리",
-      "impressions": 125,
+      "impressions": 129,
       "clicks": 3,
       "spend": 398,
       "windows": {
         "30": {
-          "impressions": 125,
+          "impressions": 129,
           "clicks": 3,
           "spend": 398
+        }
+      }
+    },
+    {
+      "category": "플레이스 검색광고",
+      "value": "석화",
+      "impressions": 108,
+      "clicks": 5,
+      "spend": 385,
+      "windows": {
+        "30": {
+          "impressions": 108,
+          "clicks": 5,
+          "spend": 385
         }
       }
     },
@@ -1274950,41 +1274942,14 @@
       }
     },
     {
-      "category": "파워링크",
-      "value": "시흥능곡역맛집",
-      "impressions": 94,
-      "clicks": 4,
-      "spend": 352,
-      "match_types": [
-        "일치"
-      ],
-      "windows": {
-        "previous_7": {
-          "impressions": 9,
-          "clicks": 1,
-          "spend": 88
-        },
-        "30": {
-          "impressions": 94,
-          "clicks": 4,
-          "spend": 352
-        },
-        "90": {
-          "impressions": 259,
-          "clicks": 11,
-          "spend": 933
-        }
-      }
-    },
-    {
       "category": "플레이스 검색광고",
       "value": "시흥플랑드르",
-      "impressions": 230,
+      "impressions": 237,
       "clicks": 2,
       "spend": 338,
       "windows": {
         "30": {
-          "impressions": 230,
+          "impressions": 237,
           "clicks": 2,
           "spend": 338
         }
@@ -1274993,12 +1274958,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "시흥능곡역식당",
-      "impressions": 63,
+      "impressions": 64,
       "clicks": 1,
       "spend": 330,
       "windows": {
         "30": {
-          "impressions": 63,
+          "impressions": 64,
           "clicks": 1,
           "spend": 330
         }
@@ -1275007,12 +1274972,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "시흥맛집",
-      "impressions": 20,
+      "impressions": 22,
       "clicks": 1,
       "spend": 330,
       "windows": {
         "30": {
-          "impressions": 20,
+          "impressions": 22,
           "clicks": 1,
           "spend": 330
         }
@@ -1275048,27 +1275013,13 @@
     },
     {
       "category": "플레이스 검색광고",
-      "value": "석화",
-      "impressions": 103,
-      "clicks": 4,
-      "spend": 308,
-      "windows": {
-        "30": {
-          "impressions": 103,
-          "clicks": 4,
-          "spend": 308
-        }
-      }
-    },
-    {
-      "category": "플레이스 검색광고",
       "value": "장현지구맛집",
-      "impressions": 47,
+      "impressions": 49,
       "clicks": 4,
       "spend": 308,
       "windows": {
         "30": {
-          "impressions": 47,
+          "impressions": 49,
           "clicks": 4,
           "spend": 308
         }
@@ -1275077,12 +1275028,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "시흥플랑드르맛집",
-      "impressions": 107,
+      "impressions": 109,
       "clicks": 1,
       "spend": 308,
       "windows": {
         "30": {
-          "impressions": 107,
+          "impressions": 109,
           "clicks": 1,
           "spend": 308
         }
@@ -1275091,12 +1275042,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "내근처맛집",
-      "impressions": 64,
+      "impressions": 67,
       "clicks": 1,
       "spend": 302,
       "windows": {
         "30": {
-          "impressions": 64,
+          "impressions": 67,
           "clicks": 1,
           "spend": 302
         }
@@ -1275105,12 +1275056,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "한식",
-      "impressions": 186,
+      "impressions": 185,
       "clicks": 1,
       "spend": 300,
       "windows": {
         "30": {
-          "impressions": 186,
+          "impressions": 185,
           "clicks": 1,
           "spend": 300
         }
@@ -1275141,6 +1275092,42 @@
           "impressions": 15,
           "clicks": 1,
           "spend": 297
+        }
+      }
+    },
+    {
+      "category": "플레이스 검색광고",
+      "value": "조개구이무한리필",
+      "impressions": 52,
+      "clicks": 4,
+      "spend": 294,
+      "windows": {
+        "30": {
+          "impressions": 52,
+          "clicks": 4,
+          "spend": 294
+        }
+      }
+    },
+    {
+      "category": "파워링크",
+      "value": "조개전골",
+      "impressions": 4,
+      "clicks": 2,
+      "spend": 286,
+      "match_types": [
+        "확장"
+      ],
+      "windows": {
+        "30": {
+          "impressions": 4,
+          "clicks": 2,
+          "spend": 286
+        },
+        "90": {
+          "impressions": 8,
+          "clicks": 3,
+          "spend": 462
         }
       }
     },
@@ -1275189,14 +1275176,41 @@
     {
       "category": "플레이스 검색광고",
       "value": "해산물",
-      "impressions": 49,
+      "impressions": 54,
       "clicks": 2,
       "spend": 265,
       "windows": {
         "30": {
-          "impressions": 49,
+          "impressions": 54,
           "clicks": 2,
           "spend": 265
+        }
+      }
+    },
+    {
+      "category": "파워링크",
+      "value": "시흥능곡역맛집",
+      "impressions": 64,
+      "clicks": 3,
+      "spend": 264,
+      "match_types": [
+        "일치"
+      ],
+      "windows": {
+        "previous_7": {
+          "impressions": 9,
+          "clicks": 1,
+          "spend": 88
+        },
+        "30": {
+          "impressions": 64,
+          "clicks": 3,
+          "spend": 264
+        },
+        "90": {
+          "impressions": 259,
+          "clicks": 11,
+          "spend": 933
         }
       }
     },
@@ -1275217,12 +1275231,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "시흥샤브샤브",
-      "impressions": 56,
+      "impressions": 59,
       "clicks": 1,
       "spend": 255,
       "windows": {
         "30": {
-          "impressions": 56,
+          "impressions": 59,
           "clicks": 1,
           "spend": 255
         }
@@ -1275231,12 +1275245,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "새우구이",
-      "impressions": 6,
+      "impressions": 7,
       "clicks": 1,
       "spend": 251,
       "windows": {
         "30": {
-          "impressions": 6,
+          "impressions": 7,
           "clicks": 1,
           "spend": 251
         }
@@ -1275259,12 +1275273,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "해물탕맛집",
-      "impressions": 21,
+      "impressions": 25,
       "clicks": 3,
       "spend": 245,
       "windows": {
         "30": {
-          "impressions": 21,
+          "impressions": 25,
           "clicks": 3,
           "spend": 245
         }
@@ -1275300,34 +1275314,6 @@
     },
     {
       "category": "플레이스 검색광고",
-      "value": "샤브샤브집",
-      "impressions": 7,
-      "clicks": 3,
-      "spend": 231,
-      "windows": {
-        "30": {
-          "impressions": 7,
-          "clicks": 3,
-          "spend": 231
-        }
-      }
-    },
-    {
-      "category": "플레이스 검색광고",
-      "value": "택이네조개구이",
-      "impressions": 3,
-      "clicks": 3,
-      "spend": 231,
-      "windows": {
-        "30": {
-          "impressions": 3,
-          "clicks": 3,
-          "spend": 231
-        }
-      }
-    },
-    {
-      "category": "플레이스 검색광고",
       "value": "근처점심맛집",
       "impressions": 15,
       "clicks": 2,
@@ -1275351,20 +1275337,6 @@
           "impressions": 3,
           "clicks": 1,
           "spend": 219
-        }
-      }
-    },
-    {
-      "category": "플레이스 검색광고",
-      "value": "조개구이무한리필",
-      "impressions": 48,
-      "clicks": 3,
-      "spend": 217,
-      "windows": {
-        "30": {
-          "impressions": 48,
-          "clicks": 3,
-          "spend": 217
         }
       }
     },
@@ -1275482,11 +1275454,6 @@
         "일치"
       ],
       "windows": {
-        "previous_7": {
-          "impressions": 7,
-          "clicks": 1,
-          "spend": 88
-        },
         "30": {
           "impressions": 29,
           "clicks": 2,
@@ -1275516,12 +1275483,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "굴맛집",
-      "impressions": 16,
+      "impressions": 17,
       "clicks": 2,
       "spend": 154,
       "windows": {
         "30": {
-          "impressions": 16,
+          "impressions": 17,
           "clicks": 2,
           "spend": 154
         }
@@ -1275557,13 +1275524,27 @@
     },
     {
       "category": "플레이스 검색광고",
-      "value": "생선구이",
-      "impressions": 94,
+      "value": "보리밥",
+      "impressions": 138,
       "clicks": 2,
       "spend": 154,
       "windows": {
         "30": {
-          "impressions": 94,
+          "impressions": 138,
+          "clicks": 2,
+          "spend": 154
+        }
+      }
+    },
+    {
+      "category": "플레이스 검색광고",
+      "value": "생선구이",
+      "impressions": 93,
+      "clicks": 2,
+      "spend": 154,
+      "windows": {
+        "30": {
+          "impressions": 93,
           "clicks": 2,
           "spend": 154
         }
@@ -1275600,12 +1275581,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "조개찜맛집",
-      "impressions": 4,
+      "impressions": 5,
       "clicks": 2,
       "spend": 154,
       "windows": {
         "30": {
-          "impressions": 4,
+          "impressions": 5,
           "clicks": 2,
           "spend": 154
         }
@@ -1276013,12 +1275994,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "배달맛집",
-      "impressions": 10,
+      "impressions": 11,
       "clicks": 1,
       "spend": 128,
       "windows": {
         "30": {
-          "impressions": 10,
+          "impressions": 11,
           "clicks": 1,
           "spend": 128
         }
@@ -1276035,6 +1276016,33 @@
           "impressions": 4,
           "clicks": 1,
           "spend": 125
+        }
+      }
+    },
+    {
+      "category": "파워링크",
+      "value": "능곡동조개찜",
+      "impressions": 1,
+      "clicks": 1,
+      "spend": 121,
+      "match_types": [
+        "확장"
+      ],
+      "windows": {
+        "7": {
+          "impressions": 1,
+          "clicks": 1,
+          "spend": 121
+        },
+        "30": {
+          "impressions": 1,
+          "clicks": 1,
+          "spend": 121
+        },
+        "90": {
+          "impressions": 1,
+          "clicks": 1,
+          "spend": 121
         }
       }
     },
@@ -1276080,28 +1276088,6 @@
       }
     },
     {
-      "category": "파워링크",
-      "value": "시흥시능곡맛집",
-      "impressions": 1,
-      "clicks": 1,
-      "spend": 97,
-      "match_types": [
-        "확장"
-      ],
-      "windows": {
-        "30": {
-          "impressions": 1,
-          "clicks": 1,
-          "spend": 97
-        },
-        "90": {
-          "impressions": 1,
-          "clicks": 1,
-          "spend": 97
-        }
-      }
-    },
-    {
       "category": "플레이스 검색광고",
       "value": "근처해물탕",
       "impressions": 5,
@@ -1276132,12 +1276118,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "시흥시청칼국수",
-      "impressions": 79,
+      "impressions": 77,
       "clicks": 1,
       "spend": 90,
       "windows": {
         "30": {
-          "impressions": 79,
+          "impressions": 77,
           "clicks": 1,
           "spend": 90
         }
@@ -1276233,50 +1276219,6 @@
     },
     {
       "category": "파워링크",
-      "value": "시흥능곡동맛집",
-      "impressions": 11,
-      "clicks": 1,
-      "spend": 88,
-      "match_types": [
-        "일치"
-      ],
-      "windows": {
-        "30": {
-          "impressions": 11,
-          "clicks": 1,
-          "spend": 88
-        },
-        "90": {
-          "impressions": 18,
-          "clicks": 2,
-          "spend": 176
-        }
-      }
-    },
-    {
-      "category": "파워링크",
-      "value": "시흥능곡동망년회장소",
-      "impressions": 1,
-      "clicks": 1,
-      "spend": 88,
-      "match_types": [
-        "일치"
-      ],
-      "windows": {
-        "30": {
-          "impressions": 1,
-          "clicks": 1,
-          "spend": 88
-        },
-        "90": {
-          "impressions": 1,
-          "clicks": 1,
-          "spend": 88
-        }
-      }
-    },
-    {
-      "category": "파워링크",
       "value": "시흥능곡동석화찜",
       "impressions": 2,
       "clicks": 1,
@@ -1276297,28 +1276239,6 @@
         },
         "90": {
           "impressions": 2,
-          "clicks": 1,
-          "spend": 88
-        }
-      }
-    },
-    {
-      "category": "파워링크",
-      "value": "시흥능곡역점심",
-      "impressions": 1,
-      "clicks": 1,
-      "spend": 88,
-      "match_types": [
-        "일치"
-      ],
-      "windows": {
-        "30": {
-          "impressions": 1,
-          "clicks": 1,
-          "spend": 88
-        },
-        "90": {
-          "impressions": 1,
           "clicks": 1,
           "spend": 88
         }
@@ -1276428,9 +1276348,9 @@
           "spend": 88
         },
         "90": {
-          "impressions": 13,
-          "clicks": 3,
-          "spend": 237
+          "impressions": 6,
+          "clicks": 2,
+          "spend": 149
         }
       }
     },
@@ -1276547,12 +1276467,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "장현맛집",
-      "impressions": 173,
+      "impressions": 174,
       "clicks": 1,
       "spend": 78,
       "windows": {
         "30": {
-          "impressions": 173,
+          "impressions": 174,
           "clicks": 1,
           "spend": 78
         }
@@ -1276597,12 +1276517,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "굴전문점",
-      "impressions": 3,
+      "impressions": 2,
       "clicks": 1,
       "spend": 77,
       "windows": {
         "30": {
-          "impressions": 3,
+          "impressions": 2,
           "clicks": 1,
           "spend": 77
         }
@@ -1276647,12 +1276567,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "근처밥집",
-      "impressions": 173,
+      "impressions": 178,
       "clicks": 1,
       "spend": 77,
       "windows": {
         "30": {
-          "impressions": 173,
+          "impressions": 178,
           "clicks": 1,
           "spend": 77
         }
@@ -1276661,12 +1276581,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "근처칼국수맛집",
-      "impressions": 15,
+      "impressions": 16,
       "clicks": 1,
       "spend": 77,
       "windows": {
         "30": {
-          "impressions": 15,
+          "impressions": 16,
           "clicks": 1,
           "spend": 77
         }
@@ -1276703,26 +1276623,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "바지락칼국수맛집",
-      "impressions": 9,
+      "impressions": 10,
       "clicks": 1,
       "spend": 77,
       "windows": {
         "30": {
-          "impressions": 9,
-          "clicks": 1,
-          "spend": 77
-        }
-      }
-    },
-    {
-      "category": "플레이스 검색광고",
-      "value": "보리밥",
-      "impressions": 132,
-      "clicks": 1,
-      "spend": 77,
-      "windows": {
-        "30": {
-          "impressions": 132,
+          "impressions": 10,
           "clicks": 1,
           "spend": 77
         }
@@ -1276744,6 +1276650,20 @@
     },
     {
       "category": "플레이스 검색광고",
+      "value": "샤브샤브집",
+      "impressions": 3,
+      "clicks": 1,
+      "spend": 77,
+      "windows": {
+        "30": {
+          "impressions": 3,
+          "clicks": 1,
+          "spend": 77
+        }
+      }
+    },
+    {
+      "category": "플레이스 검색광고",
       "value": "석화찜무한리필",
       "impressions": 2,
       "clicks": 1,
@@ -1276751,28 +1276671,6 @@
       "windows": {
         "30": {
           "impressions": 2,
-          "clicks": 1,
-          "spend": 77
-        }
-      }
-    },
-    {
-      "category": "파워링크",
-      "value": "시흥능곡굴찜맛집",
-      "impressions": 1,
-      "clicks": 1,
-      "spend": 77,
-      "match_types": [
-        "일치"
-      ],
-      "windows": {
-        "30": {
-          "impressions": 1,
-          "clicks": 1,
-          "spend": 77
-        },
-        "90": {
-          "impressions": 1,
           "clicks": 1,
           "spend": 77
         }
@@ -1276795,12 +1276693,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "시흥능곡역밥집",
-      "impressions": 25,
+      "impressions": 31,
       "clicks": 1,
       "spend": 77,
       "windows": {
         "30": {
-          "impressions": 25,
+          "impressions": 31,
           "clicks": 1,
           "spend": 77
         }
@@ -1276979,6 +1276877,20 @@
     },
     {
       "category": "플레이스 검색광고",
+      "value": "저녁",
+      "impressions": 8,
+      "clicks": 1,
+      "spend": 77,
+      "windows": {
+        "30": {
+          "impressions": 8,
+          "clicks": 1,
+          "spend": 77
+        }
+      }
+    },
+    {
+      "category": "플레이스 검색광고",
       "value": "저녁외식추천",
       "impressions": 8,
       "clicks": 1,
@@ -1276993,6 +1276905,20 @@
     },
     {
       "category": "플레이스 검색광고",
+      "value": "조개구이맛집",
+      "impressions": 28,
+      "clicks": 1,
+      "spend": 77,
+      "windows": {
+        "30": {
+          "impressions": 28,
+          "clicks": 1,
+          "spend": 77
+        }
+      }
+    },
+    {
+      "category": "플레이스 검색광고",
       "value": "조개구이집",
       "impressions": 8,
       "clicks": 1,
@@ -1277000,6 +1276926,20 @@
       "windows": {
         "30": {
           "impressions": 8,
+          "clicks": 1,
+          "spend": 77
+        }
+      }
+    },
+    {
+      "category": "플레이스 검색광고",
+      "value": "조개칼국수",
+      "impressions": 6,
+      "clicks": 1,
+      "spend": 77,
+      "windows": {
+        "30": {
+          "impressions": 6,
           "clicks": 1,
           "spend": 77
         }
@@ -1277030,12 +1276970,26 @@
     {
       "category": "플레이스 검색광고",
       "value": "칼국수맛집",
-      "impressions": 174,
+      "impressions": 183,
       "clicks": 1,
       "spend": 77,
       "windows": {
         "30": {
-          "impressions": 174,
+          "impressions": 183,
+          "clicks": 1,
+          "spend": 77
+        }
+      }
+    },
+    {
+      "category": "플레이스 검색광고",
+      "value": "택이네조개구이",
+      "impressions": 1,
+      "clicks": 1,
+      "spend": 77,
+      "windows": {
+        "30": {
+          "impressions": 1,
           "clicks": 1,
           "spend": 77
         }
@@ -1277066,12 +1277020,12 @@
     {
       "category": "플레이스 검색광고",
       "value": "시흥능곡역술집",
-      "impressions": 118,
+      "impressions": 119,
       "clicks": 1,
       "spend": 71,
       "windows": {
         "30": {
-          "impressions": 118,
+          "impressions": 119,
           "clicks": 1,
           "spend": 71
         }
@@ -1277079,51 +1277033,6 @@
     }
   ],
   "powerlink_days": [
-    {
-      "date": "2026-09-27",
-      "rows": [
-        {
-          "category": "파워링크",
-          "value": "택이네조개전골은계점",
-          "impressions": 4,
-          "clicks": 1,
-          "spend": 165,
-          "match_types": [
-            "확장"
-          ]
-        },
-        {
-          "category": "파워링크",
-          "value": "택이네조개전골",
-          "impressions": 42,
-          "clicks": 1,
-          "spend": 163,
-          "match_types": [
-            "확장"
-          ]
-        },
-        {
-          "category": "파워링크",
-          "value": "장곡동샤브샤브",
-          "impressions": 7,
-          "clicks": 1,
-          "spend": 88,
-          "match_types": [
-            "일치"
-          ]
-        },
-        {
-          "category": "파워링크",
-          "value": "시흥시능곡동새우소금구이",
-          "impressions": 1,
-          "clicks": 1,
-          "spend": 69,
-          "match_types": [
-            "확장"
-          ]
-        }
-      ]
-    },
     {
       "date": "2026-09-28",
       "rows": []
@@ -1280014,6 +1279923,31 @@
           "spend": 88,
           "match_types": [
             "일치"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "rows": [
+        {
+          "category": "파워링크",
+          "value": "택이네조개전골",
+          "impressions": 31,
+          "clicks": 1,
+          "spend": 143,
+          "match_types": [
+            "확장"
+          ]
+        },
+        {
+          "category": "파워링크",
+          "value": "능곡동조개찜",
+          "impressions": 1,
+          "clicks": 1,
+          "spend": 121,
+          "match_types": [
+            "확장"
           ]
         }
       ]

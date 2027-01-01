@@ -177,7 +177,9 @@ class NaverSearchAdClient:
 
     def keyword_tool(self, keyword: str) -> list[dict[str, Any]]:
         """Return Naver Keyword Tool search-volume rows for one hint keyword."""
-        result = self.get("/keywordstool", {"hintKeywords": keyword, "showDetail": 1})
+        # SearchAd rejects hintKeywords containing whitespace.  The response
+        # still contains the normalized keyword row used by the caller.
+        result = self.get("/keywordstool", {"hintKeywords": re.sub(r"\s+", "", keyword), "showDetail": 1})
         if not isinstance(result, dict) or not isinstance(result.get("keywordList"), list):
             raise IntegrationError("네이버 키워드 도구 응답 형식이 예상과 다릅니다.")
         return [item for item in result["keywordList"] if isinstance(item, dict)]

@@ -247,10 +247,12 @@ async def public_result_cards(keyword: str) -> list[str]:
                 wait_until="domcontentloaded",
                 timeout=45_000,
             )
-            await page.wait_for_selector("iframe#searchIframe", timeout=30_000)
             for _ in range(30):
                 frame = next(
-                    (item for item in page.frames if "pcmap.place.naver.com" in item.url),
+                    (
+                        item for item in page.frames
+                        if item.name == "searchIframe" or "pcmap.place.naver.com" in item.url
+                    ),
                     None,
                 )
                 if frame:
@@ -263,6 +265,7 @@ async def public_result_cards(keyword: str) -> list[str]:
                     except Exception as error:
                         last_error = error
                 await page.wait_for_timeout(1_000)
+            raise RankCollectionError("네이버 지도 검색 결과 iframe을 찾지 못했습니다.")
         finally:
             await context.close()
             await browser.close()

@@ -241,7 +241,8 @@ async def public_result_cards(keyword: str) -> list[str]:
     from playwright.async_api import async_playwright
 
     async with async_playwright() as playwright:
-        browser = await playwright.chromium.launch(headless=True)
+        # Map search returned HTTP 400 in headless Chromium but worked in headed mode.
+        browser = await playwright.chromium.launch(headless=False)
         context = await browser.new_context(locale="ko-KR", timezone_id="Asia/Seoul")
         page = await context.new_page()
         no_results = page.get_by_text("에 대한 검색 결과가 없습니다.", exact=False).first

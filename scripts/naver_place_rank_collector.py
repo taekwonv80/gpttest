@@ -38,6 +38,7 @@ MAP_SEARCH_URL = "https://map.naver.com/p/search/{query}"
 PUBLIC_TREND_URL = "https://datalab.naver.com/keyword/trendSearch.naver"
 MAX_HISTORY = 50 * 365
 MAX_TRACKED_RANK = 100
+MAP_RESULT_LOAD_TIMEOUT_SECONDS = 45
 # Naver Map's generated CSS classes can change.  Keep the previous selector
 # during rollout, but prefer the class used by the current public result list.
 RESULT_CARD_SELECTOR = "li.VLTHu, li.UEzoS"
@@ -199,6 +200,7 @@ async def collect_keyword_trends(keywords: list[str]) -> dict[str, list[dict[str
         page = await context.new_page()
         try:
             for keyword in keywords:
+                print(f"월별 검색 추이 수집 시작: {keyword}")
                 try:
                     await page.goto(PUBLIC_TREND_URL, wait_until="networkidle", timeout=45_000)
                     await page.locator("#item_keyword1").fill(keyword)
@@ -234,20 +236,24 @@ async def collect_keyword_trends(keywords: list[str]) -> dict[str, list[dict[str
 
 
 async def public_result_cards(keyword: str) -> list[str]:
+    from playwright.async_api import Error as PlaywrightError
+    from playwright.async_api import TimeoutError as PlaywrightTimeoutError
     from playwright.async_api import async_playwright
 
     async with async_playwright() as playwright:
         browser = await playwright.chromium.launch(headless=True)
         context = await browser.new_context(locale="ko-KR", timezone_id="Asia/Seoul")
         page = await context.new_page()
+        clock = asyncio.get_running_loop().time
+        deadline = clock() + MAP_RESULT_LOAD_TIMEOUT_SECONDS
         last_error: Exception | None = None
         try:
             await page.goto(
                 MAP_SEARCH_URL.format(query=quote(keyword)),
                 wait_until="domcontentloaded",
-                timeout=45_000,
+                timeout=MAP_RESULT_LOAD_TIMEOUT_SECONDS * 1_000,
             )
-            for _ in range(30):
+            while clock() < deadline:
                 frame = next(
                     (
                         item for item in page.frames
@@ -256,21 +262,21 @@ async def public_result_cards(keyword: str) -> list[str]:
                     None,
                 )
                 if frame:
-                    cards = frame.locator(RESULT_CARD_SELECTOR)
                     try:
-                        await cards.first.wait_for(timeout=5_000)
-                        texts = await collect_scrolled_cards(frame)
-                        if texts:
-                            return texts
-                    except Exception as error:
+                        if await frame.locator(RESULT_CARD_SELECTOR).first.is_visible():
+                            texts = await collect_scrolled_cards(frame)
+                            if texts:
+                                return texts
+                    except PlaywrightError as error:
                         last_error = error
-                await page.wait_for_timeout(1_000)
-            raise RankCollectionError("네이버 지도 검색 결과 iframe을 찾지 못했습니다.")
+                await asyncio.sleep(min(1, max(0, deadline - clock())))
+        except PlaywrightTimeoutError as error:
+            raise RankCollectionError("네이버 지도 페이지 로딩 시간 초과") from error
         finally:
             await context.close()
             await browser.close()
-    detail = f" ({type(last_error).__name__}: {last_error})" if last_error else ""
-    raise RankCollectionError(f"검색 결과를 읽지 못했습니다: {keyword}{detail}")
+    detail = f" · {last_error}" if last_error else ""
+    raise RankCollectionError(f"제한 시간 내 네이버 지도 검색 결과를 찾지 못했습니다.{detail}") from last_error
 
 
 async def collect_scrolled_cards(frame: Any) -> list[str]:
@@ -323,10 +329,12 @@ async def collect_measurements(config: dict[str, Any]) -> list[dict[str, Any]]:
         raise RankCollectionError("tracker_config.json에 업체명과 키워드를 등록해 주세요.")
 
     measured_at = datetime.now(SEOUL).isoformat(timespec="seconds")
+    print(f"검색량 수집 시작: {len(keywords)}개 키워드")
     volumes = collect_keyword_volumes(keywords)
     trends = await collect_keyword_trends(keywords)
     measurements = []
     for keyword in keywords:
+        print(f"지도 순위 수집 시작: {keyword}")
         try:
             cards = (await public_result_cards(keyword))[:MAX_TRACKED_RANK]
         except RankCollectionError as error:

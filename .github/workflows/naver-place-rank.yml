@@ -18,7 +18,7 @@ concurrency:
 jobs:
   collect-rank:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
       NAVER_CUSTOMER_ID: ${{ secrets.NAVER_CUSTOMER_ID }}
@@ -35,7 +35,7 @@ jobs:
           pip install "playwright>=1.54,<2"
           python -m playwright install --with-deps chromium
       - name: Collect public Map result positions and notify Slack
-        run: python scripts/naver_place_rank_collector.py
+        run: python -u scripts/naver_place_rank_collector.py
       - name: Commit rank history
         run: |
           git config user.name "github-actions[bot]"

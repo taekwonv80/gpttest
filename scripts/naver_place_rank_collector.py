@@ -244,6 +244,7 @@ async def public_result_cards(keyword: str) -> list[str]:
         browser = await playwright.chromium.launch(headless=True)
         context = await browser.new_context(locale="ko-KR", timezone_id="Asia/Seoul")
         page = await context.new_page()
+        no_results = page.get_by_text("에 대한 검색 결과가 없습니다.", exact=False).first
         clock = asyncio.get_running_loop().time
         deadline = clock() + MAP_RESULT_LOAD_TIMEOUT_SECONDS
         last_error: Exception | None = None
@@ -269,6 +270,8 @@ async def public_result_cards(keyword: str) -> list[str]:
                                 return texts
                     except PlaywrightError as error:
                         last_error = error
+                if await no_results.is_visible():
+                    raise RankCollectionError("네이버 지도 화면에 '검색 결과가 없습니다'가 표시됐습니다.")
                 await asyncio.sleep(min(1, max(0, deadline - clock())))
         except PlaywrightTimeoutError as error:
             raise RankCollectionError("네이버 지도 페이지 로딩 시간 초과") from error
@@ -329,9 +332,6 @@ async def collect_measurements(config: dict[str, Any]) -> list[dict[str, Any]]:
         raise RankCollectionError("tracker_config.json에 업체명과 키워드를 등록해 주세요.")
 
     measured_at = datetime.now(SEOUL).isoformat(timespec="seconds")
-    print(f"검색량 수집 시작: {len(keywords)}개 키워드")
-    volumes = collect_keyword_volumes(keywords)
-    trends = await collect_keyword_trends(keywords)
     measurements = []
     for keyword in keywords:
         print(f"지도 순위 수집 시작: {keyword}")
@@ -353,10 +353,19 @@ async def collect_measurements(config: dict[str, Any]) -> list[dict[str, Any]]:
                 "is_ad": match["is_ad"] if match else None,
                 "visible_result_count": match["visible_result_count"] if match else len(cards),
                 "status": rank_status(match, len(cards)),
-                **volumes[keyword],
-                "monthly_trend": trends[keyword],
             }
         )
+
+    if not measurements:
+        return measurements
+
+    captured_keywords = [item["keyword"] for item in measurements]
+    print(f"검색량 수집 시작: {len(captured_keywords)}개 키워드")
+    volumes = collect_keyword_volumes(captured_keywords)
+    trends = await collect_keyword_trends(captured_keywords)
+    for item in measurements:
+        keyword = item["keyword"]
+        item.update(volumes[keyword], monthly_trend=trends[keyword])
     return measurements
 
 
